@@ -2,17 +2,22 @@
   const DEMO = window.DEMO;
   const params = new URLSearchParams(location.search);
   const allowed = ["general", "reno", "workshop", "clinic", "shop"];
+  const looks = ["light", "dark", "vivid"];
   const requested = params.get("sector");
   const state = {
     lang: params.get("lang") || localStorage.getItem("demo-lang") || "ca",
     sector: allowed.includes(requested) ? requested : "general",
     customName: params.get("name") || localStorage.getItem("demo-name") || "",
+    look: looks.includes(params.get("look")) ? params.get("look") : (localStorage.getItem("demo-look") || "light"),
     filter: "all",
-    answers: {}
+    answers: {},
+    heroIndex: 0,
+    serviceIndex: 0
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function t(key) {
     return DEMO.ui[state.lang][key] || key;
@@ -37,9 +42,11 @@
   function persist() {
     localStorage.setItem("demo-lang", state.lang);
     localStorage.setItem("demo-name", state.customName);
+    localStorage.setItem("demo-look", state.look);
     const url = new URL(location.href);
     url.searchParams.set("lang", state.lang);
     url.searchParams.set("sector", state.sector);
+    url.searchParams.set("look", state.look);
     if (state.customName.trim()) url.searchParams.set("name", state.customName.trim());
     else url.searchParams.delete("name");
     history.replaceState(null, "", url);
@@ -71,43 +78,91 @@
     $("#sheet-lead").textContent = t("sheetLead");
     $("#sheet-copy").textContent = t("copySummary");
     $("#sheet-mail").textContent = t("requestWeb");
-    const colors = {
-      general: "#f4efe6",
-      reno: "#f3efe6",
-      workshop: "#f2f0eb",
-      clinic: "#f3f6f5",
-      shop: "#f7f2ec"
-    };
-    $('meta[name="theme-color"]').setAttribute("content", colors[state.sector] || "#f4efe6");
+    const colors = { light: "#f3eee6", dark: "#12110f", vivid: "#1a0f14" };
+    $('meta[name="theme-color"]').setAttribute("content", colors[state.look] || "#f3eee6");
+  }
+
+  function setLook(look) {
+    if (!looks.includes(look)) return;
+    state.look = look;
+    document.documentElement.dataset.look = look;
+    $$(".look-btn").forEach((btn) => {
+      const on = btn.dataset.look === look;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", String(on));
+    });
+    persist();
+    applyStaticCopy();
+  }
+
+  function syncNameInputs() {
+    const value = state.customName;
+    if ($("#business-name").value !== value) $("#business-name").value = value;
+    if ($("#custom-name").value !== value) $("#custom-name").value = value;
+  }
+
+  function animateTitle(text) {
+    const title = $("#hero-title");
+    title.textContent = "";
+    text.split(" ").forEach((word, index) => {
+      const span = document.createElement("span");
+      span.className = "word";
+      span.textContent = word;
+      span.style.animationDelay = `${index * 70}ms`;
+      title.append(span, document.createTextNode(" "));
+    });
+  }
+
+  function heroShots() {
+    const data = sector();
+    return data.heroShots && data.heroShots.length ? data.heroShots : [data.heroImage];
+  }
+
+  function renderHeroMedia() {
+    const shots = heroShots();
+    const index = state.heroIndex % shots.length;
+    const main = shots[index];
+    const side = shots[(index + 1) % shots.length];
+    const floating = shots[(index + 2) % shots.length];
+    $("#hero-image").src = main;
+    $("#hero-image").alt = sector().heroAlt[state.lang];
+    $("#hero-side").src = side;
+    $("#hero-float").src = floating;
+    $("#preview-desktop img").src = main;
+    $("#preview-phone img").src = side;
+    $("#hero-dots").innerHTML = shots.map((_, i) => (
+      `<button type="button" class="${i === index ? "is-active" : ""}" data-hero="${i}" aria-label="${i + 1}"></button>`
+    )).join("");
   }
 
   function renderChrome() {
     const data = sector();
     const name = businessName();
     document.documentElement.dataset.theme = data.theme;
+    document.documentElement.dataset.look = state.look;
     document.title = `${name} · ${t("demoTitle")}`;
     $("#brand-name").textContent = name;
     $("#brand-tag").textContent = data.tag[state.lang];
     $("#brand-mark").textContent = name.trim().charAt(0).toUpperCase() || data.mark || "N";
     $("#footer-name").textContent = name;
     $("#hero-kicker").textContent = data.kicker[state.lang];
-    $("#hero-title").textContent = data.title[state.lang];
+    animateTitle(name);
     const tagline = $("#hero-tagline");
-    if (tagline) {
-      tagline.textContent = data.tagline ? data.tagline[state.lang] : "";
-      tagline.hidden = !tagline.textContent;
-    }
+    tagline.textContent = data.tagline ? data.tagline[state.lang] : data.title[state.lang];
     $("#hero-lead").textContent = data.lead[state.lang].replaceAll("{name}", name);
-    $("#hero-cta").textContent = data.cta[state.lang];
-    $("#hero-secondary").textContent = data.secondary[state.lang];
-    $("#header-cta").textContent = data.cta[state.lang];
-    const hero = $("#hero-image");
-    hero.src = data.heroImage;
-    hero.alt = data.heroAlt[state.lang];
-    $("#hero-meta").innerHTML = data.meta[state.lang].map((item) => (
-      `<div><small>${item.label}</small><strong>${item.value.replaceAll("{name}", name)}</strong></div>`
-    )).join("");
-    $("#strip").innerHTML = data.strip[state.lang].map((item) => `<span>${item}</span>`).join("");
+    $("#hero-cta").textContent = t("heroCta");
+    $("#hero-secondary").textContent = t("heroSecondary");
+    $("#header-cta").textContent = t("headerCta");
+    $("#preview-desk-name").textContent = name;
+    $("#preview-phone-name").textContent = name;
+    $("#preview-desk-tag").textContent = tagline.textContent;
+    $("#mock-new-name").textContent = name;
+    const open = isOpen();
+    $("#hero-hours").textContent = open ? t("openNow") : t("closedNow");
+    renderHeroMedia();
+    const items = data.strip[state.lang];
+    $("#strip").innerHTML = [...items, ...items].map((item) => `<span>${item}</span>`).join("");
+    syncNameInputs();
 
     const banner = $("#example-banner");
     const isExample = state.sector !== "general";
@@ -115,6 +170,26 @@
     if (isExample) {
       $("#example-banner-text").textContent = t("exampleBanner").replaceAll("{sector}", data.exampleLabel[state.lang]);
     }
+  }
+
+  function currentServices() {
+    const data = sector();
+    const filters = data.filters && data.filters[state.lang];
+    return data.services[state.lang].filter((item) => !filters || state.filter === "all" || item.cat === state.filter);
+  }
+
+  function renderFeaturedService() {
+    const items = currentServices();
+    if (!items.length) return;
+    if (state.serviceIndex >= items.length) state.serviceIndex = 0;
+    const item = items[state.serviceIndex];
+    $("#service-feature-img").src = item.img;
+    $("#service-feature-img").alt = item.title;
+    $("#service-feature-title").textContent = item.title;
+    $("#service-feature-text").textContent = item.text;
+    $$("#service-grid .card").forEach((card, index) => {
+      card.classList.toggle("is-active", index === state.serviceIndex);
+    });
   }
 
   function renderServices() {
@@ -134,16 +209,17 @@
       filterBox.innerHTML = "";
       state.filter = "all";
     }
-    const items = data.services[state.lang].filter((item) => !filters || state.filter === "all" || item.cat === state.filter);
-    $("#service-grid").innerHTML = items.map((item) => `
-      <article class="card">
-        <img src="${item.img}" alt="${item.title}" width="1200" height="800">
+    const items = currentServices();
+    $("#service-grid").innerHTML = items.map((item, index) => `
+      <button type="button" class="card${index === state.serviceIndex ? " is-active" : ""}" data-service="${index}">
+        <img src="${item.img}" alt="" width="400" height="400" loading="lazy">
         <div class="card__body">
           <h3>${item.title}</h3>
           <p>${item.text}</p>
         </div>
-      </article>
+      </button>
     `).join("");
+    renderFeaturedService();
   }
 
   function defaultAnswers() {
@@ -189,7 +265,6 @@
       )).join("")}</div></div>`;
     }).join("");
     renderSummary();
-    renderCompare();
   }
 
   function labelFor(fieldId, value) {
@@ -206,52 +281,15 @@
     )).join("") + `<div><dt>${t("summaryName")}</dt><dd>${businessName()}</dd></div>`;
   }
 
-  function renderCompare() {
-    const data = sector();
-    $("#compare-kicker").textContent = data.compareKicker[state.lang];
-    $("#compare-title").textContent = data.compareTitle[state.lang];
-    $("#compare-lead").textContent = data.compareLead[state.lang];
-    $("#ba-before").src = data.compareBefore;
-    $("#ba-after").src = data.compareAfter;
-    $("#ba-before").alt = data.compareBeforeLabel[state.lang];
-    $("#ba-after").alt = data.compareAfterLabel[state.lang];
-    $("#ba-label-before").textContent = data.compareBeforeLabel[state.lang];
-    $("#ba-label-after").textContent = data.compareAfterLabel[state.lang];
-  }
-
   function renderGallery() {
     const data = sector();
     $("#gallery-kicker").textContent = data.galleryKicker[state.lang];
     $("#gallery-title").textContent = data.galleryTitle[state.lang];
     $("#gallery").innerHTML = data.gallery[state.lang].map((item, index) => `
       <button type="button" data-index="${index}">
-        <img src="${item.img}" alt="${item.caption}" width="1200" height="800">
+        <img src="${item.img}" alt="${item.caption}" width="1200" height="800" loading="lazy">
         <span>${item.caption}</span>
       </button>
-    `).join("");
-  }
-
-  function renderSteps() {
-    const data = sector();
-    $("#steps-kicker").textContent = data.stepsKicker[state.lang];
-    $("#steps-title").textContent = data.stepsTitle[state.lang];
-    $("#steps").innerHTML = data.steps[state.lang].map((item, index) => `
-      <li>
-        <strong>0${index + 1}</strong>
-        <h3>${item.title}</h3>
-        <p>${item.text}</p>
-      </li>
-    `).join("");
-  }
-
-  function renderFaq() {
-    const data = sector();
-    $("#faq-title").textContent = data.faqTitle[state.lang];
-    $("#faq").innerHTML = data.faq[state.lang].map((item) => `
-      <details>
-        <summary>${item.q}</summary>
-        <p>${item.a}</p>
-      </details>
     `).join("");
   }
 
@@ -302,10 +340,21 @@
     }).join("");
   }
 
+  function renderFaq() {
+    const data = sector();
+    $("#faq-title").textContent = data.faqTitle[state.lang];
+    $("#faq").innerHTML = data.faq[state.lang].map((item) => `
+      <details>
+        <summary>${item.q}</summary>
+        <p>${item.a}</p>
+      </details>
+    `).join("");
+  }
+
   function renderExamples() {
     $("#example-grid").innerHTML = DEMO.examples.map((item) => `
-      <article class="example-card">
-        <img src="${item.img}" alt="${item.title[state.lang]}" width="1200" height="800">
+      <article class="example-card reveal">
+        <img src="${item.img}" alt="${item.title[state.lang]}" width="1200" height="800" loading="lazy">
         <div class="example-card__body">
           <h3>${item.title[state.lang]}</h3>
           <p>${item.text[state.lang]}</p>
@@ -321,13 +370,13 @@
     renderServices();
     renderTool();
     renderGallery();
-    renderSteps();
     renderFaq();
     renderVisit();
     renderExamples();
     persist();
     measureHeader();
     revealVisible();
+    observeReveals();
   }
 
   function measureHeader() {
@@ -337,13 +386,13 @@
 
   function setSector(id) {
     if (!allowed.includes(id) || id === state.sector) return;
-    document.body.classList.add("is-switching");
     state.sector = id;
     state.filter = "all";
+    state.serviceIndex = 0;
+    state.heroIndex = 0;
     state.answers = defaultAnswers();
     renderAll();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    setTimeout(() => document.body.classList.remove("is-switching"), 450);
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   }
 
   function setLang(lang) {
@@ -356,32 +405,33 @@
 
   function summaryText() {
     const fields = sector().fields[state.lang];
-    const lines = [
+    return [
       `${t("summaryName")}: ${businessName()}`,
       ...fields.map((field) => `${field.label}: ${labelFor(field.id, state.answers[field.id])}`),
       t("demoDisclaimer")
-    ];
-    return lines.join("\n");
+    ].join("\n");
   }
 
-  function setCompare(value) {
+  function setSiteCompare(value) {
     const pct = Math.max(0, Math.min(100, Number(value)));
-    $("#ba-range").value = String(pct);
-    $("#ba-before-wrap").style.width = `${pct}%`;
-    $("#ba-handle").style.left = `${pct}%`;
-    const box = $("#ba").getBoundingClientRect();
-    $("#ba-before").style.setProperty("--ba-width", `${box.width}px`);
+    $("#site-ba-range").value = String(pct);
+    $("#site-before").style.width = `${pct}%`;
+    $("#site-ba-handle").style.left = `${pct}%`;
+  }
+
+  function onNameInput(value) {
+    state.customName = value;
+    renderChrome();
+    renderSummary();
+    applyStaticCopy();
+    persist();
   }
 
   function bind() {
     $$(".lang__btn").forEach((btn) => btn.addEventListener("click", () => setLang(btn.dataset.lang)));
-    $("#business-name").addEventListener("input", (event) => {
-      state.customName = event.target.value;
-      renderChrome();
-      renderSummary();
-      applyStaticCopy();
-      persist();
-    });
+    $("#business-name").addEventListener("input", (event) => onNameInput(event.target.value));
+    $("#custom-name").addEventListener("input", (event) => onNameInput(event.target.value));
+    $$(".look-btn").forEach((btn) => btn.addEventListener("click", () => setLook(btn.dataset.look)));
     $("#example-reset").addEventListener("click", () => setSector("general"));
     $("#example-grid").addEventListener("click", (event) => {
       const btn = event.target.closest("[data-sector]");
@@ -391,7 +441,14 @@
       const btn = event.target.closest("[data-filter]");
       if (!btn) return;
       state.filter = btn.dataset.filter;
+      state.serviceIndex = 0;
       renderServices();
+    });
+    $("#service-grid").addEventListener("click", (event) => {
+      const card = event.target.closest("[data-service]");
+      if (!card) return;
+      state.serviceIndex = Number(card.dataset.service);
+      renderFeaturedService();
     });
     $("#tool-panel").addEventListener("click", (event) => {
       const btn = event.target.closest(".choice");
@@ -448,42 +505,48 @@
     $("#lightbox").addEventListener("click", (event) => {
       if (event.target === $("#lightbox")) $("#lightbox").close();
     });
-    $("#ba-range").addEventListener("input", (event) => setCompare(event.target.value));
-    window.addEventListener("resize", () => {
-      setCompare($("#ba-range").value);
-      measureHeader();
+    $("#site-ba-range").addEventListener("input", (event) => setSiteCompare(event.target.value));
+    $("#hero-dots").addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-hero]");
+      if (!btn) return;
+      state.heroIndex = Number(btn.dataset.hero);
+      renderHeroMedia();
     });
+    window.addEventListener("resize", measureHeader);
 
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("is-in");
+    if (!reduceMotion) {
+      const stage = $("#hero-stage");
+      stage.addEventListener("pointermove", (event) => {
+        const rect = stage.getBoundingClientRect();
+        const x = ((event.clientX - rect.left) / rect.width - 0.5) * 18;
+        document.documentElement.style.setProperty("--hero-shift", `${x}px`);
       });
-    }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
-    $$(".reveal").forEach((el) => io.observe(el));
-    revealVisible();
-    window.addEventListener("scroll", revealVisible, { passive: true });
+      window.addEventListener("scroll", () => {
+        const y = Math.min(window.scrollY, 400);
+        $("#hero-image").style.transform = `scale(1.08) translate3d(0, ${y * 0.12}px, 0)`;
+      }, { passive: true });
+      setInterval(() => {
+        if (document.hidden) return;
+        state.heroIndex = (state.heroIndex + 1) % heroShots().length;
+        renderHeroMedia();
+      }, 5200);
+    }
 
     const offerFloat = $("#offer-float");
     const salesSections = [$("#inclou"), $("#oferta")];
-    const floatIo = new IntersectionObserver(() => {
+    const updateFloat = () => {
       const visible = salesSections.some((section) => {
         const rect = section.getBoundingClientRect();
         return rect.top < window.innerHeight * 0.72 && rect.bottom > window.innerHeight * 0.28;
       });
       offerFloat.classList.toggle("is-hidden", visible);
-    }, { threshold: [0, 0.15, 0.35, 0.6] });
-    salesSections.forEach((section) => floatIo.observe(section));
-    window.addEventListener("scroll", () => {
-      const visible = salesSections.some((section) => {
-        const rect = section.getBoundingClientRect();
-        return rect.top < window.innerHeight * 0.72 && rect.bottom > window.innerHeight * 0.28;
-      });
-      offerFloat.classList.toggle("is-hidden", visible);
-    }, { passive: true });
+    };
+    window.addEventListener("scroll", updateFloat, { passive: true });
+    updateFloat();
   }
 
   function revealVisible() {
-    $$(".reveal").forEach((el) => {
+    $$(".reveal, .gallery, .service-stage, .example-card").forEach((el) => {
       const rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight * 0.94 && rect.bottom > 48) {
         el.classList.add("is-in");
@@ -491,13 +554,25 @@
     });
   }
 
+  function observeReveals() {
+    if (!observeReveals.io) {
+      observeReveals.io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("is-in");
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
+    }
+    $$(".reveal, .gallery, .service-stage, .example-card").forEach((el) => observeReveals.io.observe(el));
+  }
+
   document.documentElement.classList.remove("no-js");
   document.documentElement.classList.add("js");
   if (state.lang !== "ca" && state.lang !== "es") state.lang = "ca";
   if (!DEMO.sectors[state.sector]) state.sector = "general";
+  if (!looks.includes(state.look)) state.look = "light";
   state.answers = defaultAnswers();
-  $("#business-name").value = state.customName;
+  setLook(state.look);
   bind();
   renderAll();
-  setCompare(52);
+  setSiteCompare(48);
 })();
