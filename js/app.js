@@ -8,7 +8,7 @@
     lang: params.get("lang") || localStorage.getItem("demo-lang") || "ca",
     sector: allowed.includes(requested) ? requested : "general",
     customName: params.get("name") || localStorage.getItem("demo-name") || "",
-    look: looks.includes(params.get("look")) ? params.get("look") : (localStorage.getItem("demo-look") || "dark"),
+    look: looks.includes(params.get("look")) ? params.get("look") : (localStorage.getItem("demo-look") || "light"),
     filter: "all",
     answers: {},
     heroIndex: 0,
@@ -78,8 +78,8 @@
     $("#sheet-lead").textContent = t("sheetLead");
     $("#sheet-copy").textContent = t("copySummary");
     $("#sheet-mail").textContent = t("requestWeb");
-    const colors = { light: "#f4f7fb", dark: "#07090f", vivid: "#08164a" };
-    $('meta[name="theme-color"]').setAttribute("content", colors[state.look] || "#07090f");
+    const colors = { light: "#f6f0e6", dark: "#1b3328", vivid: "#f8ead6" };
+    $('meta[name="theme-color"]').setAttribute("content", colors[state.look] || "#f6f0e6");
   }
 
   function setLook(look) {
@@ -583,7 +583,7 @@
   document.documentElement.classList.add("js");
   if (state.lang !== "ca" && state.lang !== "es") state.lang = "ca";
   if (!DEMO.sectors[state.sector]) state.sector = "general";
-    if (!looks.includes(state.look)) state.look = "dark";
+    if (!looks.includes(state.look)) state.look = "light";
   state.answers = defaultAnswers();
   setLook(state.look);
   bind();
