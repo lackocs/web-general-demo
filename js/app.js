@@ -8,7 +8,7 @@
     lang: params.get("lang") || localStorage.getItem("demo-lang") || "ca",
     sector: allowed.includes(requested) ? requested : "general",
     customName: params.get("name") || localStorage.getItem("demo-name") || "",
-    look: looks.includes(params.get("look")) ? params.get("look") : (localStorage.getItem("demo-look") || "light"),
+    look: looks.includes(params.get("look")) ? params.get("look") : (localStorage.getItem("demo-look") || "dark"),
     filter: "all",
     answers: {},
     heroIndex: 0,
@@ -78,8 +78,8 @@
     $("#sheet-lead").textContent = t("sheetLead");
     $("#sheet-copy").textContent = t("copySummary");
     $("#sheet-mail").textContent = t("requestWeb");
-    const colors = { light: "#f3eee6", dark: "#12110f", vivid: "#1a0f14" };
-    $('meta[name="theme-color"]').setAttribute("content", colors[state.look] || "#f3eee6");
+    const colors = { light: "#f4f7fb", dark: "#07090f", vivid: "#08164a" };
+    $('meta[name="theme-color"]').setAttribute("content", colors[state.look] || "#07090f");
   }
 
   function setLook(look) {
@@ -101,16 +101,13 @@
     if ($("#custom-name").value !== value) $("#custom-name").value = value;
   }
 
-  function animateTitle(text) {
+  function renderTitle(text) {
     const title = $("#hero-title");
-    title.textContent = "";
-    text.split(" ").forEach((word, index) => {
-      const span = document.createElement("span");
-      span.className = "word";
-      span.textContent = word;
-      span.style.animationDelay = `${index * 70}ms`;
-      title.append(span, document.createTextNode(" "));
-    });
+    title.textContent = text;
+    title.style.opacity = "1";
+    title.style.color = "";
+    const length = text.trim().length;
+    title.dataset.length = length > 24 ? "long" : length > 14 ? "medium" : "short";
   }
 
   function heroShots() {
@@ -130,6 +127,8 @@
     $("#hero-float").src = floating;
     $("#preview-desktop img").src = main;
     $("#preview-phone img").src = side;
+    const mockImage = $(".mock--new img");
+    if (mockImage) mockImage.src = floating;
     $("#hero-dots").innerHTML = shots.map((_, i) => (
       `<button type="button" class="${i === index ? "is-active" : ""}" data-hero="${i}" aria-label="${i + 1}"></button>`
     )).join("");
@@ -146,7 +145,7 @@
     $("#brand-mark").textContent = name.trim().charAt(0).toUpperCase() || data.mark || "N";
     $("#footer-name").textContent = name;
     $("#hero-kicker").textContent = data.kicker[state.lang];
-    animateTitle(name);
+    renderTitle(name);
     const tagline = $("#hero-tagline");
     tagline.textContent = data.tagline ? data.tagline[state.lang] : data.title[state.lang];
     $("#hero-lead").textContent = data.lead[state.lang].replaceAll("{name}", name);
@@ -539,14 +538,24 @@
 
     const offerFloat = $("#offer-float");
     const salesSections = [$("#personalitza"), $("#abans"), $("#inclou"), $("#oferta")];
+    const overlaps = (a, b) => !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom);
     const updateFloat = () => {
+      const hero = $("#inici").getBoundingClientRect();
+      const heroCovers = window.innerWidth < 860 && hero.bottom > window.innerHeight * 0.55;
       const visible = salesSections.some((section) => {
         const rect = section.getBoundingClientRect();
         return rect.top < window.innerHeight * 0.72 && rect.bottom > window.innerHeight * 0.28;
       });
-      offerFloat.classList.toggle("is-hidden", visible);
+      offerFloat.classList.remove("is-hidden");
+      const floatRect = offerFloat.getBoundingClientRect();
+      const hitsContent = ["#hero-dots", ".photo-note", "#galeria .gallery", "#serveis .service-stage", "#serveis .card-grid"].some((sel) => {
+        const el = $(sel);
+        return el && overlaps(floatRect, el.getBoundingClientRect());
+      });
+      offerFloat.classList.toggle("is-hidden", visible || heroCovers || hitsContent);
     };
     window.addEventListener("scroll", updateFloat, { passive: true });
+    window.addEventListener("resize", updateFloat);
     updateFloat();
   }
 
@@ -574,7 +583,7 @@
   document.documentElement.classList.add("js");
   if (state.lang !== "ca" && state.lang !== "es") state.lang = "ca";
   if (!DEMO.sectors[state.sector]) state.sector = "general";
-  if (!looks.includes(state.look)) state.look = "light";
+    if (!looks.includes(state.look)) state.look = "dark";
   state.answers = defaultAnswers();
   setLook(state.look);
   bind();

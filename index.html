@@ -1,18 +1,18 @@
 <!DOCTYPE html>
-<html lang="ca" class="no-js" data-theme="general" data-look="light">
+<html lang="ca" class="no-js" data-theme="general" data-look="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Demo web per a negocis locals · 400 €</title>
   <meta name="description" content="Demo premium i neutral per ensenyar a qualsevol negoci local com quedaria la seva web. 400 €, pagament únic, sense quotes mensuals.">
-  <meta name="theme-color" content="#f3eee6">
+  <meta name="theme-color" content="#07090f">
   <meta property="og:title" content="Demo web per a negocis locals · 400 €">
   <meta property="og:description" content="Escriu el nom del teu negoci i mira com quedaria la web. Demo amb dades fictícies.">
   <meta property="og:image" content="./images/og.jpg">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./css/styles.css">
 </head>
 <body>
@@ -58,17 +58,17 @@
 
   <main id="contingut">
     <section class="hero" id="inici">
-      <div class="hero__stage" id="hero-stage" aria-hidden="true">
+      <div class="hero__stage" id="hero-stage">
         <figure class="hero__layer hero__layer--main">
-          <img id="hero-image" src="./images/general-hero.jpg" alt="" width="1600" height="1067">
+          <img id="hero-image" src="./images/general-studio.jpg" alt="" width="1600" height="1067">
         </figure>
         <figure class="hero__layer hero__layer--side">
-          <img id="hero-side" src="./images/general-studio.jpg" alt="" width="1200" height="800">
+          <img id="hero-side" src="./images/general-yellow.jpg" alt="" width="1200" height="800">
         </figure>
         <figure class="hero__layer hero__layer--float">
-          <img id="hero-float" src="./images/general-facade.jpg" alt="" width="1200" height="800">
+          <img id="hero-float" src="./images/general-blocks.jpg" alt="" width="1200" height="800">
         </figure>
-        <div class="hero__shade"></div>
+        <div class="hero__dots" id="hero-dots" role="tablist" aria-label="Fotos de la portada"></div>
       </div>
       <div class="hero__content">
         <div class="hero__topline">
@@ -88,7 +88,6 @@
         </div>
         <p class="photo-note" data-i18n="photoNote">Fotos d’arxiu · referències visuals, no del negoci.</p>
       </div>
-      <div class="hero__dots" id="hero-dots" role="tablist" aria-label="Fotos de la portada"></div>
     </section>
 
     <section class="marquee" aria-hidden="true">
@@ -98,7 +97,7 @@
     <section class="section section--custom" id="personalitza">
       <div class="section__head reveal">
         <p class="eyebrow" data-i18n="customKicker">Personalitza</p>
-        <h2 data-i18n="customTitle">Escriu el nom. Tria l’estil. Mira-ho al moment.</h2>
+        <h2 data-i18n="customTitle">Escriu el nom. Tria l’estil. Mira‑ho al moment.</h2>
         <p data-i18n="customLead">La web sencera canvia amb el teu negoci: portada, capçalera i vistes d’ordinador i de mòbil.</p>
       </div>
       <div class="customizer reveal">
@@ -110,11 +109,11 @@
           <fieldset class="looks">
             <legend data-i18n="lookLabel">Estil de color</legend>
             <div class="looks__row">
-              <button type="button" class="look-btn is-active" data-look="light" aria-pressed="true">
+              <button type="button" class="look-btn" data-look="light" aria-pressed="false">
                 <span class="look-btn__swatch look-btn__swatch--light" aria-hidden="true"></span>
                 <span data-i18n="lookLight">Clar</span>
               </button>
-              <button type="button" class="look-btn" data-look="dark" aria-pressed="false">
+              <button type="button" class="look-btn is-active" data-look="dark" aria-pressed="true">
                 <span class="look-btn__swatch look-btn__swatch--dark" aria-hidden="true"></span>
                 <span data-i18n="lookDark">Fosc</span>
               </button>
@@ -130,7 +129,7 @@
           <div class="device device--desktop">
             <div class="device__bar"><span></span><span></span><span></span></div>
             <div class="device__screen" id="preview-desktop">
-              <img src="./images/general-hero.jpg" alt="">
+              <img src="./images/general-studio.jpg" alt="">
               <div class="device__copy">
                 <small>Barcelona</small>
                 <strong id="preview-desk-name">El teu negoci</strong>
@@ -141,7 +140,7 @@
           <div class="device device--phone">
             <div class="device__notch"></div>
             <div class="device__screen" id="preview-phone">
-              <img src="./images/general-studio.jpg" alt="">
+              <img src="./images/general-yellow.jpg" alt="">
               <div class="device__copy">
                 <small>Demo</small>
                 <strong id="preview-phone-name">El teu negoci</strong>
@@ -162,7 +161,7 @@
       <div class="filters" id="service-filters" hidden></div>
       <div class="service-stage reveal">
         <figure class="service-stage__media">
-          <img id="service-feature-img" src="./images/general-studio.jpg" alt="">
+          <img id="service-feature-img" src="./images/general-lounge.jpg" alt="">
         </figure>
         <div class="service-stage__copy">
           <p class="eyebrow" data-i18n="serviceFeature">Servei destacat</p>
@@ -200,7 +199,7 @@
       <div class="site-ba reveal" id="site-ba">
         <div class="site-ba__pane site-ba__pane--after" id="site-after">
           <div class="mock mock--new">
-            <img src="./images/general-hero.jpg" alt="">
+            <img src="./images/general-accent.jpg" alt="">
             <div>
               <small>Barcelona</small>
               <strong id="mock-new-name">El teu negoci</strong>
