@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ca" class="no-js" data-theme="general" data-look="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo web per a negocis locals · 400 €</title>
+  <meta name="description" content="Demo premium i neutral per ensenyar a qualsevol negoci local com quedaria la seva web. 400 €, pagament únic, sense quotes mensuals.">
+  <meta name="theme-color" content="#f6f0e6">
+  <meta property="og:title" content="Demo web per a negocis locals · 400 €">
+  <meta property="og:description" content="Escriu el nom del teu negoci i mira com quedaria la web. Demo amb dades fictícies.">
+  <meta property="og:image" content="./images/og.jpg">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a class="skip" href="#contingut" data-i18n="skip">Salta al contingut</a>
+
+  <header class="site-header" id="site-header">
+    <div class="navbar">
+      <a class="brand" href="#inici">
+        <span class="brand__mark" id="brand-mark" aria-hidden="true">N</span>
+        <span class="brand__text">
+          <strong id="brand-name">El teu negoci</strong>
+          <small id="brand-tag">Demo · Barcelona</small>
+        </span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Seccions">
+        <a href="#personalitza" data-i18n="navCustom">Personalitza</a>
+        <a href="#serveis" data-i18n="navServices">Serveis</a>
+        <a href="#galeria" data-i18n="navGallery">Fotos</a>
+        <a href="#visita" data-i18n="navVisit">Visita</a>
+        <a href="#exemples" data-i18n="navExamples">Exemples</a>
+        <a href="#oferta" data-i18n="navOffer">La web</a>
+      </nav>
+      <div class="header-tools">
+        <p class="demo-badge">
+          <span class="demo-badge__dot" aria-hidden="true"></span>
+          <span data-i18n="demoBadge">DEMO · dades fictícies</span>
+        </p>
+        <div class="lang" role="group" aria-label="Idioma">
+          <button type="button" class="lang__btn is-active" data-lang="ca" aria-pressed="true">CA</button>
+          <button type="button" class="lang__btn" data-lang="es" aria-pressed="false">ES</button>
+        </div>
+        <a class="header-cta" href="#personalitza" id="header-cta">Prova el teu nom</a>
+      </div>
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" data-i18n-aria="menuOpen" aria-label="Obrir menú">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="example-banner" id="example-banner" hidden>
+      <p id="example-banner-text">Estàs veient un exemple de sector.</p>
+      <button type="button" class="text-btn" id="example-reset" data-i18n="backGeneral">Tornar a la vista general</button>
+    </div>
+  </header>
+
+  <main id="contingut">
+    <section class="hero" id="inici">
+      <div class="hero__stage" id="hero-stage">
+        <figure class="hero__layer hero__layer--main">
+          <img id="hero-image" src="./images/general-studio.jpg" alt="" width="1600" height="1067">
+        </figure>
+        <figure class="hero__layer hero__layer--side">
+          <img id="hero-side" src="./images/general-yellow.jpg" alt="" width="1200" height="800">
+        </figure>
+        <figure class="hero__layer hero__layer--float">
+          <img id="hero-float" src="./images/general-blocks.jpg" alt="" width="1200" height="800">
+        </figure>
+        <div class="hero__dots" id="hero-dots" role="tablist" aria-label="Fotos de la portada"></div>
+      </div>
+      <div class="hero__content">
+        <div class="hero__topline">
+          <p class="eyebrow" id="hero-kicker">Negoci local · Barcelona</p>
+          <p class="hours-badge" id="hero-hours">Obert ara · horari d’exemple</p>
+        </div>
+        <h1 id="hero-title">El teu negoci</h1>
+        <p class="hero__tagline" id="hero-tagline">Feina ben feta, a prop teu.</p>
+        <p class="hero__lead" id="hero-lead">T’atenem amb calma, t’expliquem cada pas i et deixem el contacte a un toc.</p>
+        <label class="hero-name">
+          <span data-i18n="nameLabel">Prova el nom del teu negoci</span>
+          <input id="business-name" type="text" maxlength="42" autocomplete="organization" data-i18n-placeholder="namePlaceholder" placeholder="Ex. el nom del teu negoci">
+        </label>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#personalitza" id="hero-cta">Personalitza la web</a>
+          <a class="btn btn--ghost" href="#abans" id="hero-secondary">Veure el canvi</a>
+        </div>
+        <p class="photo-note" data-i18n="photoNote">Fotos d’arxiu · referències visuals, no del negoci.</p>
+      </div>
+    </section>
+
+    <section class="marquee" aria-hidden="true">
+      <div class="marquee__track" id="strip"></div>
+    </section>
+
+    <section class="section section--custom" id="personalitza">
+      <div class="section__head reveal">
+        <p class="eyebrow" data-i18n="customKicker">Personalitza</p>
+        <h2 data-i18n="customTitle">Escriu el nom. Tria l’estil. Mira‑ho al moment.</h2>
+        <p data-i18n="customLead">La web sencera canvia amb el teu negoci: portada, capçalera i vistes d’ordinador i de mòbil.</p>
+      </div>
+      <div class="customizer reveal">
+        <form class="customizer__panel" id="customizer-form">
+          <label class="field">
+            <span data-i18n="nameLabel">Prova el nom del teu negoci</span>
+            <input id="custom-name" type="text" maxlength="42" autocomplete="organization" data-i18n-placeholder="namePlaceholder" placeholder="Ex. el nom del teu negoci">
+          </label>
+          <fieldset class="looks">
+            <legend data-i18n="lookLabel">Estil de color</legend>
+            <div class="looks__row">
+              <button type="button" class="look-btn is-active" data-look="light" aria-pressed="true">
+                <span class="look-btn__swatch look-btn__swatch--light" aria-hidden="true"></span>
+                <span data-i18n="lookLight">Clar</span>
+              </button>
+              <button type="button" class="look-btn" data-look="dark" aria-pressed="false">
+                <span class="look-btn__swatch look-btn__swatch--dark" aria-hidden="true"></span>
+                <span data-i18n="lookDark">Fosc</span>
+              </button>
+              <button type="button" class="look-btn" data-look="vivid" aria-pressed="false">
+                <span class="look-btn__swatch look-btn__swatch--vivid" aria-hidden="true"></span>
+                <span data-i18n="lookVivid">Viu</span>
+              </button>
+            </div>
+          </fieldset>
+          <p class="fine" data-i18n="customFine">Això és una previsualització. En una web real, l’estil i el nom queden fixats per al teu negoci.</p>
+        </form>
+        <div class="devices" aria-hidden="true">
+          <div class="device device--desktop">
+            <div class="device__bar"><span></span><span></span><span></span></div>
+            <div class="device__screen" id="preview-desktop">
+              <img src="./images/general-studio.jpg" alt="">
+              <div class="device__copy">
+                <small>Barcelona</small>
+                <strong id="preview-desk-name">El teu negoci</strong>
+                <em id="preview-desk-tag">Feina ben feta, a prop teu.</em>
+              </div>
+            </div>
+          </div>
+          <div class="device device--phone">
+            <div class="device__notch"></div>
+            <div class="device__screen" id="preview-phone">
+              <img src="./images/general-yellow.jpg" alt="">
+              <div class="device__copy">
+                <small>Demo</small>
+                <strong id="preview-phone-name">El teu negoci</strong>
+                <span>400 €</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="serveis">
+      <div class="section__head reveal">
+        <p class="eyebrow" id="services-kicker">Serveis</p>
+        <h2 id="services-title">El que fem, explicat amb claredat.</h2>
+        <p id="services-lead">Una primera visita clara, feina a mida i un espai fàcil de trobar.</p>
+      </div>
+      <div class="filters" id="service-filters" hidden></div>
+      <div class="service-stage reveal">
+        <figure class="service-stage__media">
+          <img id="service-feature-img" src="./images/general-lounge.jpg" alt="">
+        </figure>
+        <div class="service-stage__copy">
+          <p class="eyebrow" data-i18n="serviceFeature">Servei destacat</p>
+          <h3 id="service-feature-title">Primera visita</h3>
+          <p id="service-feature-text">T’expliquem què fem, com demanar hora i què pots esperar des del primer moment.</p>
+        </div>
+      </div>
+      <div class="card-grid" id="service-grid"></div>
+    </section>
+
+    <section class="section section--tool" id="eina">
+      <div class="section__head reveal">
+        <p class="eyebrow" id="tool-kicker">Consulta</p>
+        <h2 id="tool-title">Prepara la consulta en tres tocs.</h2>
+        <p id="tool-lead">Tria què necessites, quan i el barri. El resum es munta al moment. En aquesta demo no s’envia res a cap negoci.</p>
+      </div>
+      <div class="tool-layout">
+        <div class="tool-panel reveal" id="tool-panel"></div>
+        <aside class="tool-summary reveal" id="tool-summary">
+          <p class="eyebrow" data-i18n="summaryKicker">Resum</p>
+          <h3 id="summary-title">La teva consulta</h3>
+          <dl id="summary-list"></dl>
+          <p class="fine" id="summary-note">Cap sol·licitud queda enviada. En una web real, el negoci confirmaria disponibilitat.</p>
+          <button type="button" class="btn btn--primary" id="summary-action">Preparar la sol·licitud</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--compare" id="abans">
+      <div class="section__head reveal">
+        <p class="eyebrow" data-i18n="beforeKicker">Abans i ara</p>
+        <h2 data-i18n="beforeTitle">Una pàgina antiga, al costat d’aquesta web.</h2>
+        <p data-i18n="beforeLead">Arrossega per comparar. L’exemple antic és una maqueta inventada, no la web de cap negoci real.</p>
+      </div>
+      <div class="site-ba reveal" id="site-ba">
+        <div class="site-ba__pane site-ba__pane--after" id="site-after">
+          <div class="mock mock--new">
+            <img src="./images/general-accent.jpg" alt="">
+            <div>
+              <small>Barcelona</small>
+              <strong id="mock-new-name">El teu negoci</strong>
+              <p data-i18n="mockNewLead">Fotos grans, nom clar i contacte a un toc.</p>
+            </div>
+          </div>
+        </div>
+        <div class="site-ba__pane site-ba__pane--before" id="site-before">
+          <div class="mock mock--old">
+            <p class="mock--old__banner">★★★ BENVINGUTS A LA NOSTRA WEB ★★★</p>
+            <h3>Home Page</h3>
+            <p>Benvinguts. Cliqueu aquí per entrar. Última actualització: 2009.</p>
+            <table>
+              <tr><td>Inici</td><td>Serveis</td><td>Contacte</td></tr>
+            </table>
+            <p class="mock--old__tiny">Si no veieu bé aquesta pàgina, proveu Internet Explorer.</p>
+          </div>
+        </div>
+        <div class="site-ba__handle" id="site-ba-handle" aria-hidden="true"></div>
+        <label class="sr-only" for="site-ba-range" data-i18n="compareRange">Comparar imatges</label>
+        <input id="site-ba-range" type="range" min="0" max="100" value="48">
+        <span class="site-ba__tag site-ba__tag--before" data-i18n="beforeLabel">Abans</span>
+        <span class="site-ba__tag site-ba__tag--after" data-i18n="afterLabel">Aquesta web</span>
+      </div>
+    </section>
+
+    <section class="section" id="galeria">
+      <div class="section__head reveal">
+        <p class="eyebrow" id="gallery-kicker">Ambient</p>
+        <h2 id="gallery-title">Fotos que presenten el negoci abans d’entrar-hi.</h2>
+        <p data-i18n="galleryLead">Toca una foto per ampliar-la. Són referències visuals d’arxiu.</p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section class="section section--visit" id="visita">
+      <div class="visit reveal">
+        <div>
+          <p class="eyebrow" data-i18n="visitKicker">On som</p>
+          <h2 id="visit-title">Un negoci de barri, fàcil de trobar.</h2>
+          <p id="visit-lead">Adreça i horari d’exemple per a la demo. El negoci és fictici.</p>
+          <ul class="visit__facts" id="visit-facts"></ul>
+        </div>
+        <div class="hours-card">
+          <div class="hours-card__status" id="hours-status">Obert ara · horari d’exemple</div>
+          <h3 data-i18n="hoursTitle">Horari</h3>
+          <table class="hours" id="hours-table"></table>
+          <p class="fine" data-i18n="hoursFine">Horari fictici de demostració.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--examples" id="exemples">
+      <div class="section__head reveal">
+        <p class="eyebrow" data-i18n="examplesKicker">Exemples</p>
+        <h2 data-i18n="examplesTitle">Si vols, mira com s’adapta a un ofici.</h2>
+        <p data-i18n="examplesLead">La vista principal és neutral. Aquests exemples són secundaris i mostren com la mateixa web pot parlar d’un sector concret.</p>
+      </div>
+      <div class="example-grid" id="example-grid"></div>
+    </section>
+
+    <section class="section section--include" id="inclou">
+      <div class="section__head reveal">
+        <p class="eyebrow" data-i18n="includeKicker">La teva web</p>
+        <h2 data-i18n="includeTitle">El que rebràs, sense sorpreses.</h2>
+        <p data-i18n="includeLead">Una web feta per al teu negoci, amb un preu clar i sense quotes mensuals obligatòries.</p>
+      </div>
+      <div class="include-grid">
+        <article class="include-card reveal">
+          <strong>01</strong>
+          <h3 data-i18n="include1Title">A mida del teu negoci</h3>
+          <p data-i18n="include1Text">Nom, fotos, serveis i to adaptats al que fas. La demo et deixa provar el nom i l’estil al moment.</p>
+        </article>
+        <article class="include-card reveal">
+          <strong>02</strong>
+          <h3 data-i18n="include2Title">Català i castellà</h3>
+          <p data-i18n="include2Text">Els teus clients poden llegir la web en els dos idiomes, també des del mòbil.</p>
+        </article>
+        <article class="include-card reveal">
+          <strong>03</strong>
+          <h3 data-i18n="include3Title">400 €, un sol pagament</h3>
+          <p data-i18n="include3Text">Sense quotes mensuals obligatòries. El preu queda clar des del primer correu.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--steps" id="proces">
+      <div class="section__head reveal">
+        <p class="eyebrow" data-i18n="buyKicker">Com es fa</p>
+        <h2 data-i18n="buyTitle">Tres passos, sense complicar-ho.</h2>
+      </div>
+      <ol class="steps" id="buy-steps">
+        <li class="reveal">
+          <strong>01</strong>
+          <h3 data-i18n="buy1Title">Ens escrius</h3>
+          <p data-i18n="buy1Text">Explica el negoci, el barri i el que vols que la web deixi clar.</p>
+        </li>
+        <li class="reveal">
+          <strong>02</strong>
+          <h3 data-i18n="buy2Title">Preparem la proposta</h3>
+          <p data-i18n="buy2Text">Nom, fotos, serveis i to queden plantejats abans de tancar res.</p>
+        </li>
+        <li class="reveal">
+          <strong>03</strong>
+          <h3 data-i18n="buy3Title">La web, a mida</h3>
+          <p data-i18n="buy3Text">Reps una web pensada per al teu negoci, en català i castellà, amb un sol pagament.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="faq-section">
+      <div class="section__head reveal">
+        <p class="eyebrow" data-i18n="faqKicker">Preguntes</p>
+        <h2 id="faq-title">El que un client preguntaria.</h2>
+      </div>
+      <div class="faq" id="faq"></div>
+    </section>
+
+    <section class="offer" id="oferta">
+      <div class="offer__inner reveal">
+        <div class="offer__copy">
+          <p class="eyebrow" data-i18n="offerKicker">Per al teu negoci</p>
+          <h2 data-i18n="offerTitle">Una web com aquesta, feta a mida.</h2>
+          <p class="offer__price"><span>400 €</span> <small data-i18n="offerPriceNote">pagament únic</small></p>
+          <ul class="offer__list">
+            <li data-i18n="offer1">Disseny personalitzat amb el nom, fotos i serveis del teu negoci.</li>
+            <li data-i18n="offer2">Textos en català i castellà, pensada per al mòbil.</li>
+            <li data-i18n="offer3">Sense quotes mensuals obligatòries.</li>
+            <li data-i18n="offer4">Preparada perquè els clients et trobin, et truquin o et reservin.</li>
+          </ul>
+        </div>
+        <aside class="offer__card">
+          <p class="eyebrow" data-i18n="offerContactKicker">Contacte directe</p>
+          <h3 data-i18n="offerContactTitle">Escriu i ho parlem.</h3>
+          <p data-i18n="offerContactText">Explica’ns el teu negoci i et preparem una proposta clara. Sense compromís de quotes mensuals.</p>
+          <a class="offer__email" href="mailto:lackocs09@gmail.com">lackocs09@gmail.com</a>
+          <div class="offer__actions">
+            <a class="btn btn--primary" id="offer-mail" href="mailto:lackocs09@gmail.com?subject=Vull%20una%20web%20per%20al%20meu%20negoci">Escriure a lackocs09@gmail.com</a>
+            <button type="button" class="btn btn--ghost" id="offer-copy" data-i18n="copyEmail">Copiar l’email</button>
+          </div>
+        </aside>
+        <p class="fine offer__fine" data-i18n="offerFine">Aquesta pàgina és una demo comercial. Els negocis, adreces i horaris són inventats. No hi ha ressenyes reals.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong id="footer-name">El teu negoci</strong> · <span data-i18n="footerDemo">demo fictícia</span></p>
+    <p data-i18n="footerCredit">Fotos: Unsplash i Wikimedia Commons (Shixart1985, CC BY 2.0). Referències visuals.</p>
+    <p><a href="mailto:lackocs09@gmail.com">lackocs09@gmail.com</a></p>
+  </footer>
+
+  <aside class="offer-float" id="offer-float">
+    <div>
+      <strong>400 €</strong>
+      <span data-i18n="floatNote">pagament únic · sense quotes</span>
+    </div>
+    <a class="btn btn--primary" id="float-mail" href="mailto:lackocs09@gmail.com?subject=Vull%20una%20web%20per%20al%20meu%20negoci" data-i18n="floatCta">Vull aquesta web</a>
+  </aside>
+
+  <div class="toast" id="toast" hidden role="status"></div>
+
+  <dialog class="lightbox" id="lightbox">
+    <button type="button" class="lightbox__close" id="lightbox-close" data-i18n-aria="close" aria-label="Tancar">×</button>
+    <img id="lightbox-image" alt="">
+    <p id="lightbox-caption"></p>
+  </dialog>
+
+  <dialog class="sheet" id="request-sheet">
+    <form method="dialog" class="sheet__card" id="request-form">
+      <h2 id="sheet-title" data-i18n="sheetTitle">Sol·licitud de demo</h2>
+      <p id="sheet-lead" data-i18n="sheetLead">Això no envia res a cap negoci fictici. Pots copiar el resum o demanar la web real.</p>
+      <pre id="sheet-body"></pre>
+      <div class="sheet__actions">
+        <button type="button" class="btn btn--ghost" id="sheet-copy" data-i18n="copySummary">Copiar resum</button>
+        <a class="btn btn--primary" id="sheet-mail" href="mailto:lackocs09@gmail.com" data-i18n="requestWeb">Demanar la web</a>
+        <button type="submit" class="btn btn--ghost" data-i18n="close">Tancar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript>
+    <p class="noscript">Aquesta demo necessita JavaScript per canviar d’idioma, de vista i per provar el nom del negoci.</p>
+  </noscript>
+
+  <script src="./js/content.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
