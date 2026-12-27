@@ -462,6 +462,24 @@
     $$(".reveal").forEach((el) => io.observe(el));
     revealVisible();
     window.addEventListener("scroll", revealVisible, { passive: true });
+
+    const offerFloat = $("#offer-float");
+    const salesSections = [$("#inclou"), $("#oferta")];
+    const floatIo = new IntersectionObserver(() => {
+      const visible = salesSections.some((section) => {
+        const rect = section.getBoundingClientRect();
+        return rect.top < window.innerHeight * 0.72 && rect.bottom > window.innerHeight * 0.28;
+      });
+      offerFloat.classList.toggle("is-hidden", visible);
+    }, { threshold: [0, 0.15, 0.35, 0.6] });
+    salesSections.forEach((section) => floatIo.observe(section));
+    window.addEventListener("scroll", () => {
+      const visible = salesSections.some((section) => {
+        const rect = section.getBoundingClientRect();
+        return rect.top < window.innerHeight * 0.72 && rect.bottom > window.innerHeight * 0.28;
+      });
+      offerFloat.classList.toggle("is-hidden", visible);
+    }, { passive: true });
   }
 
   function revealVisible() {

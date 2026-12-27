@@ -75,6 +75,10 @@ html[data-theme="clinic"] {
   --display: "Cormorant Garamond", Georgia, serif;
 }
 
+html {
+  scroll-padding-bottom: calc(var(--float-h) + 24px);
+}
+
 html[data-theme="shop"] {
   --bg: #f7f2ec;
   --bg-2: #ece4d8;
@@ -359,7 +363,7 @@ a { color: inherit; }
   align-items: end;
   overflow: hidden;
   color: var(--hero-ink);
-  padding-bottom: calc(var(--float-h) + 18px);
+  padding-bottom: calc(var(--float-h) + 56px);
 }
 .hero__media,
 .hero__media img {
@@ -794,7 +798,7 @@ a { color: inherit; }
 
 .section--include {
   padding-top: 56px;
-  padding-bottom: 24px;
+  padding-bottom: calc(24px + var(--float-h));
 }
 .include-grid {
   display: grid;
@@ -828,7 +832,7 @@ a { color: inherit; }
 
 .offer {
   margin-top: 56px;
-  padding: 48px 0 56px;
+  padding: 48px 0 calc(56px + var(--float-h));
   background:
     radial-gradient(circle at top right, color-mix(in srgb, var(--accent) 22%, transparent), transparent 42%),
     #1c1915;
@@ -920,6 +924,12 @@ a { color: inherit; }
   border-radius: 22px;
   padding: 10px 12px;
   box-shadow: 0 18px 40px rgba(28, 25, 21, 0.22);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.offer-float.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
 }
 .offer-float strong {
   display: block;
