@@ -417,6 +417,11 @@
     $("#site-ba-range").value = String(pct);
     $("#site-before").style.width = `${pct}%`;
     $("#site-ba-handle").style.left = `${pct}%`;
+    const caption = document.querySelector(".mock--new div");
+    if (caption) {
+      caption.style.left = `${Math.min(Math.max(pct + 3, 4), 72)}%`;
+      caption.style.opacity = pct > 86 ? "0" : "1";
+    }
   }
 
   function onNameInput(value) {
@@ -533,7 +538,7 @@
     }
 
     const offerFloat = $("#offer-float");
-    const salesSections = [$("#inclou"), $("#oferta")];
+    const salesSections = [$("#personalitza"), $("#abans"), $("#inclou"), $("#oferta")];
     const updateFloat = () => {
       const visible = salesSections.some((section) => {
         const rect = section.getBoundingClientRect();
