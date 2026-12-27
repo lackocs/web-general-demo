@@ -2,26 +2,39 @@ window.DEMO = {
   ui: {
     ca: {
       skip: "Salta al contingut",
-      demoBadge: "DEMO · negoci fictici",
-      sectorSalon: "Perruqueria",
-      sectorReno: "Reformes",
-      sectorClinic: "Clínica",
-      sectorShop: "Botiga",
+      demoBadge: "DEMO · dades fictícies",
       nameLabel: "Prova el nom del teu negoci",
-      namePlaceholder: "Ex. Forn del Poblenou",
+      namePlaceholder: "Ex. el nom del teu negoci",
       navServices: "Serveis",
       navTool: "Prova-ho",
       navGallery: "Fotos",
       navVisit: "Visita",
+      navExamples: "Exemples",
       navOffer: "La web",
-      heroSecondary: "Veure serveis",
+      navLabel: "Seccions",
       photoNote: "Fotos d’arxiu · referències visuals, no del negoci.",
       summaryKicker: "Resum",
+      summaryName: "Negoci",
       galleryLead: "Toca una foto per ampliar-la. Són referències visuals d’arxiu.",
       faqKicker: "Preguntes",
       visitKicker: "On som",
       hoursTitle: "Horari",
       hoursFine: "Horari fictici de demostració.",
+      examplesKicker: "Exemples",
+      examplesTitle: "Si vols, mira com s’adapta a un ofici.",
+      examplesLead: "La vista principal és neutral. Aquests exemples són secundaris i mostren com la mateixa web pot parlar d’un sector concret.",
+      seeExample: "Veure l’exemple",
+      backGeneral: "Tornar a la vista general",
+      exampleBanner: "Estàs veient l’exemple de {sector}. La vista principal és la general.",
+      includeKicker: "La teva web",
+      includeTitle: "El que rebràs, sense sorpreses.",
+      includeLead: "Una web feta per al teu negoci, amb un preu clar i sense quotes mensuals obligatòries.",
+      include1Title: "A mida del teu negoci",
+      include1Text: "Nom, fotos, serveis i to adaptats al que fas. La demo et deixa provar el nom al moment.",
+      include2Title: "Català i castellà",
+      include2Text: "Els teus clients poden llegir la web en els dos idiomes, també des del mòbil.",
+      include3Title: "400 €, un sol pagament",
+      include3Text: "Sense quotes mensuals obligatòries. El preu queda clar des del primer correu.",
       offerKicker: "Per al teu negoci",
       offerTitle: "Una web com aquesta, feta a mida.",
       offerPriceNote: "pagament únic",
@@ -29,10 +42,14 @@ window.DEMO = {
       offer2: "Textos en català i castellà, pensada per al mòbil.",
       offer3: "Sense quotes mensuals obligatòries.",
       offer4: "Preparada perquè els clients et trobin, et truquin o et reservin.",
+      offerContactKicker: "Contacte directe",
+      offerContactTitle: "Escriu i ho parlem.",
+      offerContactText: "Explica’ns el teu negoci i et preparem una proposta clara. Sense compromís de quotes mensuals.",
+      offerMail: "Escriure a lackocs09@gmail.com",
       copyEmail: "Copiar l’email",
       offerFine: "Aquesta pàgina és una demo comercial. Els negocis, adreces i horaris són inventats. No hi ha ressenyes reals.",
       footerDemo: "demo fictícia",
-      footerCredit: "Fotos: Unsplash, llicència lliure. Referències visuals.",
+      footerCredit: "Fotos: Unsplash i Wikimedia Commons (Shixart1985, CC BY 2.0). Referències visuals.",
       floatNote: "pagament únic · sense quotes",
       floatCta: "Vull aquesta web",
       copySummary: "Copiar resum",
@@ -41,6 +58,8 @@ window.DEMO = {
       menuClose: "Tancar menú",
       compareRange: "Comparar imatges",
       copied: "Copiat",
+      copiedEmail: "Email copiat",
+      copyFail: "No s’ha pogut copiar",
       openNow: "Obert ara · horari d’exemple",
       closedNow: "Tancat ara · horari d’exemple",
       days: ["Diumenge", "Dilluns", "Dimarts", "Dimecres", "Dijous", "Divendres", "Dissabte"],
@@ -48,32 +67,47 @@ window.DEMO = {
       mailSubject: "Vull una web per a",
       mailBody: "Hola,\n\nHe vist la demo i vull una web per al meu negoci.\n\nNom del negoci:\nSector:\nBarri o ciutat:\n\nGràcies.",
       sheetTitle: "Sol·licitud de demo",
-      sheetLead: "Això no envia res al negoci fictici. Pots copiar el resum o demanar la web real.",
+      sheetLead: "Això no envia res a cap negoci fictici. Pots copiar el resum o demanar la web real.",
       requestWeb: "Demanar la web",
+      demoTitle: "demo web",
+      demoDisclaimer: "Això és una demo. Cap sol·licitud s’ha enviat a un negoci real.",
       all: "Tot"
     },
     es: {
       skip: "Saltar al contenido",
-      demoBadge: "DEMO · negocio ficticio",
-      sectorSalon: "Peluquería",
-      sectorReno: "Reformas",
-      sectorClinic: "Clínica",
-      sectorShop: "Tienda",
+      demoBadge: "DEMO · datos ficticios",
       nameLabel: "Prueba el nombre de tu negocio",
-      namePlaceholder: "Ej. Horno del Poblenou",
+      namePlaceholder: "Ej. el nombre de tu negocio",
       navServices: "Servicios",
       navTool: "Pruébalo",
       navGallery: "Fotos",
       navVisit: "Visita",
+      navExamples: "Ejemplos",
       navOffer: "La web",
-      heroSecondary: "Ver servicios",
+      navLabel: "Secciones",
       photoNote: "Fotos de archivo · referencias visuales, no del negocio.",
       summaryKicker: "Resumen",
+      summaryName: "Negocio",
       galleryLead: "Toca una foto para ampliarla. Son referencias visuales de archivo.",
       faqKicker: "Preguntas",
       visitKicker: "Dónde estamos",
       hoursTitle: "Horario",
       hoursFine: "Horario ficticio de demostración.",
+      examplesKicker: "Ejemplos",
+      examplesTitle: "Si quieres, mira cómo se adapta a un oficio.",
+      examplesLead: "La vista principal es neutral. Estos ejemplos son secundarios y muestran cómo la misma web puede hablar de un sector concreto.",
+      seeExample: "Ver el ejemplo",
+      backGeneral: "Volver a la vista general",
+      exampleBanner: "Estás viendo el ejemplo de {sector}. La vista principal es la general.",
+      includeKicker: "Tu web",
+      includeTitle: "Lo que recibirás, sin sorpresas.",
+      includeLead: "Una web hecha para tu negocio, con un precio claro y sin cuotas mensuales obligatorias.",
+      include1Title: "A medida de tu negocio",
+      include1Text: "Nombre, fotos, servicios y tono adaptados a lo que haces. La demo te deja probar el nombre al momento.",
+      include2Title: "Catalán y castellano",
+      include2Text: "Tus clientes pueden leer la web en los dos idiomas, también desde el móvil.",
+      include3Title: "400 €, un solo pago",
+      include3Text: "Sin cuotas mensuales obligatorias. El precio queda claro desde el primer correo.",
       offerKicker: "Para tu negocio",
       offerTitle: "Una web como esta, hecha a medida.",
       offerPriceNote: "pago único",
@@ -81,10 +115,14 @@ window.DEMO = {
       offer2: "Textos en catalán y castellano, pensada para el móvil.",
       offer3: "Sin cuotas mensuales obligatorias.",
       offer4: "Preparada para que los clientes te encuentren, te llamen o te reserven.",
+      offerContactKicker: "Contacto directo",
+      offerContactTitle: "Escribe y lo hablamos.",
+      offerContactText: "Cuéntanos tu negocio y te preparamos una propuesta clara. Sin compromiso de cuotas mensuales.",
+      offerMail: "Escribir a lackocs09@gmail.com",
       copyEmail: "Copiar el email",
       offerFine: "Esta página es una demo comercial. Los negocios, direcciones y horarios son inventados. No hay reseñas reales.",
       footerDemo: "demo ficticia",
-      footerCredit: "Fotos: Unsplash, licencia libre. Referencias visuales.",
+      footerCredit: "Fotos: Unsplash y Wikimedia Commons (Shixart1985, CC BY 2.0). Referencias visuales.",
       floatNote: "pago único · sin cuotas",
       floatCta: "Quiero esta web",
       copySummary: "Copiar resumen",
@@ -93,6 +131,8 @@ window.DEMO = {
       menuClose: "Cerrar menú",
       compareRange: "Comparar imágenes",
       copied: "Copiado",
+      copiedEmail: "Email copiado",
+      copyFail: "No se ha podido copiar",
       openNow: "Abierto ahora · horario de ejemplo",
       closedNow: "Cerrado ahora · horario de ejemplo",
       days: ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"],
@@ -100,209 +140,410 @@ window.DEMO = {
       mailSubject: "Quiero una web para",
       mailBody: "Hola,\n\nHe visto la demo y quiero una web para mi negocio.\n\nNombre del negocio:\nSector:\nBarrio o ciudad:\n\nGracias.",
       sheetTitle: "Solicitud de demo",
-      sheetLead: "Esto no envía nada al negocio ficticio. Puedes copiar el resumen o pedir la web real.",
+      sheetLead: "Esto no envía nada a ningún negocio ficticio. Puedes copiar el resumen o pedir la web real.",
       requestWeb: "Pedir la web",
+      demoTitle: "demo web",
+      demoDisclaimer: "Esto es una demo. Ninguna solicitud se ha enviado a un negocio real.",
       all: "Todo"
     }
   },
 
   sectors: {
-    salon: {
-      theme: "salon",
-      mark: "L",
-      defaultName: { ca: "Estudi Llum", es: "Estudio Llum" },
-      tag: { ca: "Perruqueria · Sant Antoni", es: "Peluquería · Sant Antoni" },
-      heroImage: "./images/salon-hero.jpg",
-      heroAlt: { ca: "Saló de perruqueria lluminós amb miralls", es: "Salón de peluquería luminoso con espejos" },
-      kicker: { ca: "Perruqueria de barri · Sant Antoni, Barcelona", es: "Peluquería de barrio · Sant Antoni, Barcelona" },
-      title: { ca: "Un tall amb temps, llum i ofici.", es: "Un corte con tiempo, luz y oficio." },
+    general: {
+      theme: "general",
+      mark: "N",
+      exampleLabel: { ca: "vista general", es: "vista general" },
+      defaultName: { ca: "El teu negoci", es: "Tu negocio" },
+      tag: { ca: "Demo · Barcelona", es: "Demo · Barcelona" },
+      heroImage: "./images/general-hero.jpg",
+      heroAlt: { ca: "Barcelona al capvespre, vista de la Gran Via", es: "Barcelona al atardecer, vista de la Gran Via" },
+      kicker: { ca: "Negoci local · Barcelona", es: "Negocio local · Barcelona" },
+      title: { ca: "El teu negoci a internet.", es: "Tu negocio en internet." },
+      tagline: { ca: "Feina ben feta, a prop teu.", es: "Trabajo bien hecho, cerca de ti." },
       lead: {
-        ca: "Perruqueria fictícia de demostració. Canvia de sector a dalt i posa el nom del teu negoci per veure la web al moment.",
-        es: "Peluquería ficticia de demostración. Cambia de sector arriba y pon el nombre de tu negocio para ver la web al momento."
+        ca: "A {name} t’atenem amb calma, t’expliquem cada pas i et deixem el contacte a un toc.",
+        es: "En {name} te atendemos con calma, te explicamos cada paso y te dejamos el contacto a un toque."
       },
-      cta: { ca: "Demana hora", es: "Pide hora" },
+      cta: { ca: "Prepara la consulta", es: "Prepara la consulta" },
       secondary: { ca: "Veure serveis", es: "Ver servicios" },
       meta: {
         ca: [
-          { label: "Barri", value: "Sant Antoni" },
-          { label: "Ofici", value: "Tall i color" },
-          { label: "Cita", value: "Amb hora" }
+          { label: "Ciutat", value: "Barcelona" },
+          { label: "Atenció", value: "Propera i clara" },
+          { label: "Contacte", value: "A un toc" }
         ],
         es: [
-          { label: "Barrio", value: "Sant Antoni" },
-          { label: "Oficio", value: "Corte y color" },
-          { label: "Cita", value: "Con hora" }
+          { label: "Ciudad", value: "Barcelona" },
+          { label: "Atención", value: "Cercana y clara" },
+          { label: "Contacto", value: "A un toque" }
         ]
       },
       strip: {
-        ca: ["Serveis clars al mòbil", "Hora en tres tocs", "Fotos que ensenyen l’ofici", "Horari sempre visible"],
-        es: ["Servicios claros en el móvil", "Hora en tres toques", "Fotos que enseñan el oficio", "Horario siempre visible"]
+        ca: ["Atenció propera", "Feina a mida", "Horari clar", "Contacte directe"],
+        es: ["Atención cercana", "Trabajo a medida", "Horario claro", "Contacto directo"]
       },
       servicesKicker: { ca: "Serveis", es: "Servicios" },
-      servicesTitle: { ca: "Tall, color i cura, sense presses.", es: "Corte, color y cuidado, sin prisas." },
+      servicesTitle: { ca: "El que fem, explicat amb claredat.", es: "Lo que hacemos, explicado con claridad." },
       servicesLead: {
-        ca: "Tria una categoria i mira com una web pot presentar l’oferta amb claredat.",
-        es: "Elige una categoría y mira cómo una web puede presentar la oferta con claridad."
+        ca: "Una primera visita clara, feina a mida i un espai fàcil de trobar.",
+        es: "Una primera visita clara, trabajo a medida y un espacio fácil de encontrar."
       },
       filters: {
         ca: [
           { id: "all", label: "Tot" },
-          { id: "cut", label: "Tall" },
-          { id: "color", label: "Color" },
-          { id: "care", label: "Estètica" }
+          { id: "care", label: "Atenció" },
+          { id: "craft", label: "Ofici" },
+          { id: "place", label: "Local" }
         ],
         es: [
           { id: "all", label: "Todo" },
-          { id: "cut", label: "Corte" },
-          { id: "color", label: "Color" },
-          { id: "care", label: "Estética" }
+          { id: "care", label: "Atención" },
+          { id: "craft", label: "Oficio" },
+          { id: "place", label: "Local" }
         ]
       },
       services: {
         ca: [
-          { cat: "cut", img: "./images/salon-cut.jpg", title: "Tall i degradat", text: "Forma, volum i un acabat net, explicat abans de seure a la cadira." },
-          { cat: "cut", img: "./images/salon-beard.jpg", title: "Barba i perfilat", text: "Retoc de barba i contorn, amb el temps just per fer-ho bé." },
-          { cat: "cut", img: "./images/salon-style.jpg", title: "Pentinat", text: "Assecat i forma per sortir del saló amb el cabell a punt." },
-          { cat: "color", img: "./images/salon-color.jpg", title: "Color i matís", text: "Canvi de to o reflexos, sempre amb una valoració prèvia." },
-          { cat: "color", img: "./images/salon-hair.jpg", title: "Cabell llarg", text: "Tall i moviment pensats per al dia a dia, no només per a la foto." },
-          { cat: "care", img: "./images/salon-wash.jpg", title: "Rentat i tractament", text: "Un moment de cura abans del tall o del color." },
-          { cat: "care", img: "./images/salon-facial.jpg", title: "Tractament facial", text: "Una pausa de pell, amb producte i ritme tranquil." },
-          { cat: "care", img: "./images/salon-nails.jpg", title: "Manicura", text: "Mans cuidades, amb un acabat senzill o amb color." }
+          { cat: "care", img: "./images/general-studio.jpg", title: "Primera visita", text: "T’expliquem què fem, com demanar hora i què pots esperar des del primer moment." },
+          { cat: "craft", img: "./images/general-plan.jpg", title: "Treball a mida", text: "Cada encàrrec es prepara amb calma, amb els passos i el resum ben ordenats." },
+          { cat: "craft", img: "./images/general-craft.jpg", title: "Ofici i detall", text: "Cuidem el resultat i t’expliquem el que s’ha fet, sense presses ni frases buides." },
+          { cat: "craft", img: "./images/general-work.jpg", title: "Seguiment", text: "Després de la consulta saps quin és el pas següent i com tornar a contactar." },
+          { cat: "place", img: "./images/general-light.jpg", title: "El nostre espai", text: "Un lloc clar, amb adreça i horari, perquè trobar-nos sigui senzill." },
+          { cat: "care", img: "./images/general-lounge.jpg", title: "Contacte directe", text: "Pots escriure, trucar o passar. La resposta és clara i propera." }
         ],
         es: [
-          { cat: "cut", img: "./images/salon-cut.jpg", title: "Corte y degradado", text: "Forma, volumen y un acabado limpio, explicado antes de sentarte." },
-          { cat: "cut", img: "./images/salon-beard.jpg", title: "Barba y perfilado", text: "Retoque de barba y contorno, con el tiempo justo para hacerlo bien." },
-          { cat: "cut", img: "./images/salon-style.jpg", title: "Peinado", text: "Secado y forma para salir del salón con el pelo a punto." },
-          { cat: "color", img: "./images/salon-color.jpg", title: "Color y matiz", text: "Cambio de tono o reflejos, siempre con una valoración previa." },
-          { cat: "color", img: "./images/salon-hair.jpg", title: "Pelo largo", text: "Corte y movimiento pensados para el día a día, no solo para la foto." },
-          { cat: "care", img: "./images/salon-wash.jpg", title: "Lavado y tratamiento", text: "Un momento de cuidado antes del corte o del color." },
-          { cat: "care", img: "./images/salon-facial.jpg", title: "Tratamiento facial", text: "Una pausa de piel, con producto y ritmo tranquilo." },
-          { cat: "care", img: "./images/salon-nails.jpg", title: "Manicura", text: "Manos cuidadas, con un acabado sencillo o con color." }
+          { cat: "care", img: "./images/general-studio.jpg", title: "Primera visita", text: "Te explicamos qué hacemos, cómo pedir hora y qué puedes esperar desde el primer momento." },
+          { cat: "craft", img: "./images/general-plan.jpg", title: "Trabajo a medida", text: "Cada encargo se prepara con calma, con los pasos y el resumen bien ordenados." },
+          { cat: "craft", img: "./images/general-craft.jpg", title: "Oficio y detalle", text: "Cuidamos el resultado y te explicamos lo que se ha hecho, sin prisas ni frases vacías." },
+          { cat: "craft", img: "./images/general-work.jpg", title: "Seguimiento", text: "Después de la consulta sabes cuál es el paso siguiente y cómo volver a contactar." },
+          { cat: "place", img: "./images/general-light.jpg", title: "Nuestro espacio", text: "Un lugar claro, con dirección y horario, para que encontrarnos sea sencillo." },
+          { cat: "care", img: "./images/general-lounge.jpg", title: "Contacto directo", text: "Puedes escribir, llamar o pasar. La respuesta es clara y cercana." }
         ]
       },
-      toolKicker: { ca: "Cita", es: "Cita" },
-      toolTitle: { ca: "Demana hora en tres tocs.", es: "Pide hora en tres toques." },
+      toolKicker: { ca: "Consulta", es: "Consulta" },
+      toolTitle: { ca: "Prepara la consulta en tres tocs.", es: "Prepara la consulta en tres toques." },
       toolLead: {
-        ca: "Tria servei, dia i franja. El resum es munta al moment. En aquesta demo no es confirma cap cita.",
-        es: "Elige servicio, día y franja. El resumen se monta al momento. En esta demo no se confirma ninguna cita."
+        ca: "Tria què necessites, quan i el barri. El resum es munta al moment. En aquesta demo no s’envia res a cap negoci.",
+        es: "Elige qué necesitas, cuándo y el barrio. El resumen se monta al momento. En esta demo no se envía nada a ningún negocio."
       },
-      summaryTitle: { ca: "La teva hora", es: "Tu hora" },
+      summaryTitle: { ca: "La teva consulta", es: "Tu consulta" },
       summaryNote: {
-        ca: "Cap cita queda reservada. En una web real, la perruqueria confirmaria disponibilitat.",
-        es: "Ninguna cita queda reservada. En una web real, la peluquería confirmaría disponibilidad."
+        ca: "Cap sol·licitud queda enviada. En una web real, el negoci confirmaria disponibilitat.",
+        es: "Ninguna solicitud queda enviada. En una web real, el negocio confirmaría disponibilidad."
       },
-      summaryAction: { ca: "Preparar la cita", es: "Preparar la cita" },
+      summaryAction: { ca: "Preparar la sol·licitud", es: "Preparar la solicitud" },
       fields: {
         ca: [
-          { id: "service", label: "Servei", type: "choice", options: ["Tall", "Color", "Pentinat", "Estètica"] },
-          { id: "day", label: "Dia", type: "choice", options: ["Avui", "Demà", "Aquest cap de setmana"] },
-          { id: "slot", label: "Franja", type: "choice", options: ["Matí", "Migdia", "Tarda"] },
-          { id: "note", label: "Nota", type: "text", placeholder: "Llargada, color o comentari" }
+          { id: "need", label: "Què necessites", type: "choice", options: ["Informació", "Pressupost", "Cita", "Visita"] },
+          { id: "when", label: "Quan", type: "choice", options: ["Aquesta setmana", "Properes setmanes", "Sense pressa"] },
+          { id: "area", label: "Barri", type: "text", placeholder: "Ex. Gràcia, Sants…" }
         ],
         es: [
-          { id: "service", label: "Servicio", type: "choice", options: ["Corte", "Color", "Peinado", "Estética"] },
-          { id: "day", label: "Día", type: "choice", options: ["Hoy", "Mañana", "Este fin de semana"] },
-          { id: "slot", label: "Franja", type: "choice", options: ["Mañana", "Mediodía", "Tarde"] },
-          { id: "note", label: "Nota", type: "text", placeholder: "Largo, color o comentario" }
+          { id: "need", label: "Qué necesitas", type: "choice", options: ["Información", "Presupuesto", "Cita", "Visita"] },
+          { id: "when", label: "Cuándo", type: "choice", options: ["Esta semana", "Próximas semanas", "Sin prisa"] },
+          { id: "area", label: "Barrio", type: "text", placeholder: "Ej. Gràcia, Sants…" }
         ]
       },
-      compareKicker: { ca: "Dos espais", es: "Dos espacios" },
-      compareTitle: { ca: "Arrossega per comparar dos ambients.", es: "Arrastra para comparar dos ambientes." },
+      compareKicker: { ca: "Dos moments", es: "Dos momentos" },
+      compareTitle: { ca: "Arrossega per comparar.", es: "Arrastra para comparar." },
       compareLead: {
-        ca: "Dues fotos d’arxiu, no el mateix saló.",
-        es: "Dos fotos de archivo, no el mismo salón."
+        ca: "Dues fotos d’arxiu d’espais diferents, no el mateix local.",
+        es: "Dos fotos de archivo de espacios distintos, no el mismo local."
       },
-      compareBefore: "./images/salon-barber.jpg",
-      compareAfter: "./images/salon-hero.jpg",
-      compareBeforeLabel: { ca: "Barberia", es: "Barbería" },
-      compareAfterLabel: { ca: "Saló", es: "Salón" },
-      galleryKicker: { ca: "El saló", es: "El salón" },
-      galleryTitle: { ca: "Fotos que ensenyen l’ofici abans d’entrar-hi.", es: "Fotos que enseñan el oficio antes de entrar." },
+      compareBefore: "./images/general-space.jpg",
+      compareAfter: "./images/general-studio.jpg",
+      compareBeforeLabel: { ca: "Espai", es: "Espacio" },
+      compareAfterLabel: { ca: "Llum", es: "Luz" },
+      galleryKicker: { ca: "Ambient", es: "Ambiente" },
+      galleryTitle: { ca: "Fotos que presenten el negoci abans d’entrar-hi.", es: "Fotos que presentan el negocio antes de entrar." },
       gallery: {
         ca: [
-          { img: "./images/salon-hero.jpg", caption: "Saló · llum i miralls" },
-          { img: "./images/salon-interior.jpg", caption: "Cadires · foto d’arxiu" },
-          { img: "./images/salon-chairs.jpg", caption: "Tocador · referència visual" },
-          { img: "./images/salon-style.jpg", caption: "Pentinat · foto d’arxiu" },
-          { img: "./images/salon-wash.jpg", caption: "Rentat · foto d’arxiu" },
-          { img: "./images/salon-color.jpg", caption: "Color · foto d’arxiu" },
-          { img: "./images/salon-makeup.jpg", caption: "Estètica · foto d’arxiu" },
-          { img: "./images/salon-curls.jpg", caption: "Cabell · foto d’arxiu" },
-          { img: "./images/salon-brushes.jpg", caption: "Detall · foto d’arxiu" },
-          { img: "./images/salon-modern.jpg", caption: "Espai · foto d’arxiu" }
+          { img: "./images/general-hero.jpg", caption: "Barcelona · foto d’arxiu" },
+          { img: "./images/general-studio.jpg", caption: "Espai de rebuda · referència visual" },
+          { img: "./images/general-city.jpg", caption: "Eixample · foto d’arxiu" },
+          { img: "./images/general-entry.jpg", caption: "Entrada · foto d’arxiu" },
+          { img: "./images/general-meet.jpg", caption: "Sala de treball · foto d’arxiu" },
+          { img: "./images/general-lounge.jpg", caption: "Espera · referència visual" },
+          { img: "./images/general-plan.jpg", caption: "Planificació · foto d’arxiu" },
+          { img: "./images/general-facade.jpg", caption: "Façana · foto d’arxiu" },
+          { img: "./images/general-desk.jpg", caption: "Despatx · foto d’arxiu" },
+          { img: "./images/general-detail.jpg", caption: "Detall · referència visual" },
+          { img: "./images/general-light.jpg", caption: "Interior · foto d’arxiu" },
+          { img: "./images/general-space.jpg", caption: "Sala · foto d’arxiu" }
         ],
         es: [
-          { img: "./images/salon-hero.jpg", caption: "Salón · luz y espejos" },
-          { img: "./images/salon-interior.jpg", caption: "Sillas · foto de archivo" },
-          { img: "./images/salon-chairs.jpg", caption: "Tocador · referencia visual" },
-          { img: "./images/salon-style.jpg", caption: "Peinado · foto de archivo" },
-          { img: "./images/salon-wash.jpg", caption: "Lavado · foto de archivo" },
-          { img: "./images/salon-color.jpg", caption: "Color · foto de archivo" },
-          { img: "./images/salon-makeup.jpg", caption: "Estética · foto de archivo" },
-          { img: "./images/salon-curls.jpg", caption: "Pelo · foto de archivo" },
-          { img: "./images/salon-brushes.jpg", caption: "Detalle · foto de archivo" },
-          { img: "./images/salon-modern.jpg", caption: "Espacio · foto de archivo" }
+          { img: "./images/general-hero.jpg", caption: "Barcelona · foto de archivo" },
+          { img: "./images/general-studio.jpg", caption: "Espacio de recepción · referencia visual" },
+          { img: "./images/general-city.jpg", caption: "Eixample · foto de archivo" },
+          { img: "./images/general-entry.jpg", caption: "Entrada · foto de archivo" },
+          { img: "./images/general-meet.jpg", caption: "Sala de trabajo · foto de archivo" },
+          { img: "./images/general-lounge.jpg", caption: "Espera · referencia visual" },
+          { img: "./images/general-plan.jpg", caption: "Planificación · foto de archivo" },
+          { img: "./images/general-facade.jpg", caption: "Fachada · foto de archivo" },
+          { img: "./images/general-desk.jpg", caption: "Despacho · foto de archivo" },
+          { img: "./images/general-detail.jpg", caption: "Detalle · referencia visual" },
+          { img: "./images/general-light.jpg", caption: "Interior · foto de archivo" },
+          { img: "./images/general-space.jpg", caption: "Sala · foto de archivo" }
         ]
       },
       stepsKicker: { ca: "Com aniria", es: "Cómo iría" },
-      stepsTitle: { ca: "De la cita a la cadira.", es: "De la cita a la silla." },
+      stepsTitle: { ca: "Tres passos clars.", es: "Tres pasos claros." },
       steps: {
         ca: [
-          { title: "Tries servei i hora", text: "El client munta la cita al mòbil, sense trucades a cegues." },
-          { title: "El saló confirma", text: "En una web real, la perruqueria rebria el resum i confirmaria l’hora." },
-          { title: "Arribes i seus", text: "Adreça, horari i com arribar-hi queden a un toc." }
+          { title: "Ens coneixes", text: "Serveis, fotos i to del negoci queden clars des del primer moment." },
+          { title: "Prepares la consulta", text: "Tries què necessites i deixes un resum ordenat, sense formularis eterns." },
+          { title: "Ens trobes", text: "Adreça, horari i contacte queden a un toc, també al mòbil." }
         ],
         es: [
-          { title: "Eliges servicio y hora", text: "El cliente monta la cita en el móvil, sin llamadas a ciegas." },
-          { title: "El salón confirma", text: "En una web real, la peluquería recibiría el resumen y confirmaría la hora." },
-          { title: "Llegas y te sientas", text: "Dirección, horario y cómo llegar quedan a un toque." }
+          { title: "Nos conoces", text: "Servicios, fotos y tono del negocio quedan claros desde el primer momento." },
+          { title: "Preparas la consulta", text: "Eliges qué necesitas y dejas un resumen ordenado, sin formularios eternos." },
+          { title: "Nos encuentras", text: "Dirección, horario y contacto quedan a un toque, también en el móvil." }
         ]
       },
       faqTitle: { ca: "El que un client preguntaria.", es: "Lo que un cliente preguntaría." },
       faq: {
         ca: [
-          { q: "Cal demanar hora?", a: "En aquesta demo, sí: la web mostra com es demanaria cita. La perruqueria és fictícia." },
-          { q: "Feu color i estètica?", a: "La demo mostra tall, color i cura. En una web real, els serveis serien els del negoci." },
-          { q: "Hi ha preus?", a: "No. El preu es confirmaria al saló. La demo no publica tarifes." },
-          { q: "Aquesta és la web d’una perruqueria real?", a: "No. Estudi Llum és un nom d’exemple per ensenyar com quedaria la web." }
+          { q: "Aquesta és la web d’un negoci real?", a: "No. És una demo. El nom, l’adreça i l’horari són d’exemple perquè puguis imaginar la teva." },
+          { q: "Puc posar el nom del meu negoci?", a: "Sí. Escriu-lo a dalt i la pàgina s’actualitza al moment." },
+          { q: "Les fotos són del local?", a: "No. Són fotos d’arxiu, marcades com a referències visuals." },
+          { q: "Hi ha ressenyes de clients?", a: "No. Aquesta demo no inventa testimonis ni valoracions." },
+          { q: "Quant costa una web així?", a: "400 €, pagament únic. Sense quotes mensuals obligatòries. Escriu a lackocs09@gmail.com." }
         ],
         es: [
-          { q: "¿Hay que pedir hora?", a: "En esta demo, sí: la web muestra cómo se pediría cita. La peluquería es ficticia." },
-          { q: "¿Hacéis color y estética?", a: "La demo muestra corte, color y cuidado. En una web real, los servicios serían los del negocio." },
-          { q: "¿Hay precios?", a: "No. El precio se confirmaría en el salón. La demo no publica tarifas." },
-          { q: "¿Esta es la web de una peluquería real?", a: "No. Estudio Llum es un nombre de ejemplo para enseñar cómo quedaría la web." }
+          { q: "¿Esta es la web de un negocio real?", a: "No. Es una demo. El nombre, la dirección y el horario son de ejemplo para que puedas imaginar la tuya." },
+          { q: "¿Puedo poner el nombre de mi negocio?", a: "Sí. Escríbelo arriba y la página se actualiza al momento." },
+          { q: "¿Las fotos son del local?", a: "No. Son fotos de archivo, marcadas como referencias visuales." },
+          { q: "¿Hay reseñas de clientes?", a: "No. Esta demo no inventa testimonios ni valoraciones." },
+          { q: "¿Cuánto cuesta una web así?", a: "400 €, pago único. Sin cuotas mensuales obligatorias. Escribe a lackocs09@gmail.com." }
         ]
       },
-      visitTitle: { ca: "Un saló de barri, fàcil de trobar.", es: "Un salón de barrio, fácil de encontrar." },
+      visitTitle: { ca: "Un negoci de barri, fàcil de trobar.", es: "Un negocio de barrio, fácil de encontrar." },
+      visitLead: {
+        ca: "Adreça i horari d’exemple. En una web real, aquí hi anirien les dades del teu negoci.",
+        es: "Dirección y horario de ejemplo. En una web real, aquí irían los datos de tu negocio."
+      },
+      facts: {
+        ca: [
+          { label: "Adreça d’exemple", value: "Carrer de Mallorca, 240 · Eixample, Barcelona" },
+          { label: "Telèfon d’exemple", value: "600 000 000" },
+          { label: "Email d’exemple", value: "hola@exemple.demo" }
+        ],
+        es: [
+          { label: "Dirección de ejemplo", value: "Carrer de Mallorca, 240 · Eixample, Barcelona" },
+          { label: "Teléfono de ejemplo", value: "600 000 000" },
+          { label: "Email de ejemplo", value: "hola@exemple.demo" }
+        ]
+      },
+      hours: [
+        { d: 1, open: [["09:30", "14:00"], ["16:00", "19:30"]] },
+        { d: 2, open: [["09:30", "14:00"], ["16:00", "19:30"]] },
+        { d: 3, open: [["09:30", "14:00"], ["16:00", "19:30"]] },
+        { d: 4, open: [["09:30", "14:00"], ["16:00", "19:30"]] },
+        { d: 5, open: [["09:30", "14:00"], ["16:00", "19:30"]] },
+        { d: 6, open: [["10:00", "14:00"]] },
+        { d: 0, open: [] }
+      ]
+    },
+
+    workshop: {
+      theme: "workshop",
+      exampleLabel: { ca: "taller", es: "taller" },
+      mark: "R",
+      defaultName: { ca: "Taller Roda Nord", es: "Taller Rueda Norte" },
+      tag: { ca: "Taller · Poblenou", es: "Taller · Poblenou" },
+      heroImage: "./images/workshop-hero.jpg",
+      heroAlt: { ca: "Mecànic treballant en un cotxe amb el capó obert", es: "Mecánico trabajando en un coche con el capó abierto" },
+      kicker: { ca: "Taller de reparació · Poblenou, Barcelona", es: "Taller de reparación · Poblenou, Barcelona" },
+      title: { ca: "El cotxe, revisat amb ofici.", es: "El coche, revisado con oficio." },
+      tagline: { ca: "Cita clara, al teu barri.", es: "Cita clara, en tu barrio." },
+      lead: {
+        ca: "Taller fictici de demostració. Posa el nom del teu negoci a dalt i mira com quedaria la web al moment.",
+        es: "Taller ficticio de demostración. Pon el nombre de tu negocio arriba y mira cómo quedaría la web al momento."
+      },
+      cta: { ca: "Demana cita", es: "Pide cita" },
+      secondary: { ca: "Veure serveis", es: "Ver servicios" },
+      meta: {
+        ca: [
+          { label: "Barri", value: "Poblenou" },
+          { label: "Ofici", value: "Mecànica" },
+          { label: "Cita", value: "Amb hora" }
+        ],
+        es: [
+          { label: "Barrio", value: "Poblenou" },
+          { label: "Oficio", value: "Mecánica" },
+          { label: "Cita", value: "Con hora" }
+        ]
+      },
+      strip: {
+        ca: ["Serveis clars al mòbil", "Cita en tres tocs", "Fotos del taller", "Horari sempre visible"],
+        es: ["Servicios claros en el móvil", "Cita en tres toques", "Fotos del taller", "Horario siempre visible"]
+      },
+      servicesKicker: { ca: "Serveis", es: "Servicios" },
+      servicesTitle: { ca: "Del manteniment a la reparació.", es: "Del mantenimiento a la reparación." },
+      servicesLead: {
+        ca: "Tria una categoria i mira com una web pot presentar el taller amb claredat.",
+        es: "Elige una categoría y mira cómo una web puede presentar el taller con claridad."
+      },
+      filters: {
+        ca: [
+          { id: "all", label: "Tot" },
+          { id: "maint", label: "Manteniment" },
+          { id: "repair", label: "Reparació" },
+          { id: "check", label: "Revisió" }
+        ],
+        es: [
+          { id: "all", label: "Todo" },
+          { id: "maint", label: "Mantenimiento" },
+          { id: "repair", label: "Reparación" },
+          { id: "check", label: "Revisión" }
+        ]
+      },
+      services: {
+        ca: [
+          { cat: "check", img: "./images/workshop-diagnostic.jpg", title: "Diagnosi", text: "Lectura d’avisos i prova del cotxe abans de proposar cap feina." },
+          { cat: "maint", img: "./images/workshop-engine.jpg", title: "Motor i corretges", text: "Revisió del motor, corretges i punts de desgast habituals." },
+          { cat: "repair", img: "./images/workshop-wrench.jpg", title: "Frens", text: "Pastilles, discos i líquid, amb una explicació del que s’ha trobat." },
+          { cat: "maint", img: "./images/workshop-wheel.jpg", title: "Pneumàtics", text: "Canvi, equilibrat i pressió, pensat per al dia a dia a la ciutat." },
+          { cat: "repair", img: "./images/workshop-suspension.jpg", title: "Suspensió", text: "Amortidors, molles i tren davanter, quan el cotxe ja no va fi." },
+          { cat: "maint", img: "./images/workshop-hood.jpg", title: "Manteniment", text: "Oli, filtres i controls periòdics per no deixar passar una avaria." },
+          { cat: "check", img: "./images/workshop-mechanic.jpg", title: "Revisió general", text: "Una mirada completa al cotxe abans d’un viatge o de la ITV." },
+          { cat: "repair", img: "./images/workshop-hands.jpg", title: "Avaries", text: "Quan el cotxe falla, es busca la causa i s’explica el pas següent." }
+        ],
+        es: [
+          { cat: "check", img: "./images/workshop-diagnostic.jpg", title: "Diagnosis", text: "Lectura de avisos y prueba del coche antes de proponer ningún trabajo." },
+          { cat: "maint", img: "./images/workshop-engine.jpg", title: "Motor y correas", text: "Revisión del motor, correas y puntos de desgaste habituales." },
+          { cat: "repair", img: "./images/workshop-wrench.jpg", title: "Frenos", text: "Pastillas, discos y líquido, con una explicación de lo encontrado." },
+          { cat: "maint", img: "./images/workshop-wheel.jpg", title: "Neumáticos", text: "Cambio, equilibrado y presión, pensado para el día a día en la ciudad." },
+          { cat: "repair", img: "./images/workshop-suspension.jpg", title: "Suspensión", text: "Amortiguadores, muelles y tren delantero, cuando el coche ya no va fino." },
+          { cat: "maint", img: "./images/workshop-hood.jpg", title: "Mantenimiento", text: "Aceite, filtros y controles periódicos para no dejar pasar una avería." },
+          { cat: "check", img: "./images/workshop-mechanic.jpg", title: "Revisión general", text: "Una mirada completa al coche antes de un viaje o de la ITV." },
+          { cat: "repair", img: "./images/workshop-hands.jpg", title: "Averías", text: "Cuando el coche falla, se busca la causa y se explica el paso siguiente." }
+        ]
+      },
+      toolKicker: { ca: "Cita", es: "Cita" },
+      toolTitle: { ca: "Demana cita en tres tocs.", es: "Pide cita en tres toques." },
+      toolLead: {
+        ca: "Tria servei, vehicle i franja. El resum es munta al moment. En aquesta demo no es confirma cap cita.",
+        es: "Elige servicio, vehículo y franja. El resumen se monta al momento. En esta demo no se confirma ninguna cita."
+      },
+      summaryTitle: { ca: "La teva cita", es: "Tu cita" },
+      summaryNote: {
+        ca: "Cap cita queda reservada. En una web real, el taller confirmaria disponibilitat.",
+        es: "Ninguna cita queda reservada. En una web real, el taller confirmaría disponibilidad."
+      },
+      summaryAction: { ca: "Preparar la cita", es: "Preparar la cita" },
+      fields: {
+        ca: [
+          { id: "service", label: "Servei", type: "choice", options: ["Revisió", "Frens", "Pneumàtics", "Avaria"] },
+          { id: "vehicle", label: "Vehicle", type: "choice", options: ["Turisme", "SUV", "Furgoneta"] },
+          { id: "slot", label: "Franja", type: "choice", options: ["Matí", "Migdia", "Tarda"] },
+          { id: "note", label: "Nota", type: "text", placeholder: "Model, matrícula o símptoma" }
+        ],
+        es: [
+          { id: "service", label: "Servicio", type: "choice", options: ["Revisión", "Frenos", "Neumáticos", "Avería"] },
+          { id: "vehicle", label: "Vehículo", type: "choice", options: ["Turismo", "SUV", "Furgoneta"] },
+          { id: "slot", label: "Franja", type: "choice", options: ["Mañana", "Mediodía", "Tarde"] },
+          { id: "note", label: "Nota", type: "text", placeholder: "Modelo, matrícula o síntoma" }
+        ]
+      },
+      compareKicker: { ca: "El taller", es: "El taller" },
+      compareTitle: { ca: "Arrossega per veure dos moments del taller.", es: "Arrastra para ver dos momentos del taller." },
+      compareLead: {
+        ca: "Dues fotos d’arxiu, no el mateix taller.",
+        es: "Dos fotos de archivo, no el mismo taller."
+      },
+      compareBefore: "./images/workshop-interior.jpg",
+      compareAfter: "./images/workshop-hero.jpg",
+      compareBeforeLabel: { ca: "Taller", es: "Taller" },
+      compareAfterLabel: { ca: "Reparació", es: "Reparación" },
+      galleryKicker: { ca: "El taller", es: "El taller" },
+      galleryTitle: { ca: "Fotos que ensenyen l’ofici abans d’entrar-hi.", es: "Fotos que enseñan el oficio antes de entrar." },
+      gallery: {
+        ca: [
+          { img: "./images/workshop-hero.jpg", caption: "Pont · foto d’arxiu" },
+          { img: "./images/workshop-diagnostic.jpg", caption: "Diagnosi · referència visual" },
+          { img: "./images/workshop-mechanic.jpg", caption: "Mecànic · foto d’arxiu" },
+          { img: "./images/workshop-suspension.jpg", caption: "Suspensió · foto d’arxiu" },
+          { img: "./images/workshop-engine.jpg", caption: "Motor · foto d’arxiu" },
+          { img: "./images/workshop-wheel.jpg", caption: "Roda · foto d’arxiu" },
+          { img: "./images/workshop-tools.jpg", caption: "Eines · referència visual" },
+          { img: "./images/workshop-interior.jpg", caption: "Nau · foto d’arxiu" },
+          { img: "./images/workshop-hood.jpg", caption: "Revisió · foto d’arxiu" },
+          { img: "./images/workshop-chest.jpg", caption: "Banc de feina · foto d’arxiu" }
+        ],
+        es: [
+          { img: "./images/workshop-hero.jpg", caption: "Elevador · foto de archivo" },
+          { img: "./images/workshop-diagnostic.jpg", caption: "Diagnosis · referencia visual" },
+          { img: "./images/workshop-mechanic.jpg", caption: "Mecánico · foto de archivo" },
+          { img: "./images/workshop-suspension.jpg", caption: "Suspensión · foto de archivo" },
+          { img: "./images/workshop-engine.jpg", caption: "Motor · foto de archivo" },
+          { img: "./images/workshop-wheel.jpg", caption: "Rueda · foto de archivo" },
+          { img: "./images/workshop-tools.jpg", caption: "Herramientas · referencia visual" },
+          { img: "./images/workshop-interior.jpg", caption: "Nave · foto de archivo" },
+          { img: "./images/workshop-hood.jpg", caption: "Revisión · foto de archivo" },
+          { img: "./images/workshop-chest.jpg", caption: "Banco de trabajo · foto de archivo" }
+        ]
+      },
+      stepsKicker: { ca: "Com aniria", es: "Cómo iría" },
+      stepsTitle: { ca: "De la cita al cotxe a punt.", es: "De la cita al coche a punto." },
+      steps: {
+        ca: [
+          { title: "Tries servei i hora", text: "El client munta la cita al mòbil i explica el símptoma." },
+          { title: "El taller confirma", text: "En una web real, el taller rebria el resum i confirmaria l’hora." },
+          { title: "Portes el cotxe", text: "Adreça, horari i com arribar-hi queden a un toc." }
+        ],
+        es: [
+          { title: "Eliges servicio y hora", text: "El cliente monta la cita en el móvil y explica el síntoma." },
+          { title: "El taller confirma", text: "En una web real, el taller recibiría el resumen y confirmaría la hora." },
+          { title: "Llevas el coche", text: "Dirección, horario y cómo llegar quedan a un toque." }
+        ]
+      },
+      faqTitle: { ca: "El que un client preguntaria.", es: "Lo que un cliente preguntaría." },
+      faq: {
+        ca: [
+          { q: "Cal demanar cita?", a: "En aquesta demo, sí: la web mostra com es demanaria hora. El taller és fictici." },
+          { q: "Feu manteniment i reparació?", a: "La demo mostra revisió, frens, pneumàtics i avaries. En una web real, els serveis serien els del negoci." },
+          { q: "Hi ha preus?", a: "No. El preu es confirmaria al taller després de veure el cotxe. La demo no publica tarifes." },
+          { q: "Aquesta és la web d’un taller real?", a: "No. Taller Roda Nord és un nom d’exemple per ensenyar com quedaria la web." }
+        ],
+        es: [
+          { q: "¿Hay que pedir cita?", a: "En esta demo, sí: la web muestra cómo se pediría hora. El taller es ficticio." },
+          { q: "¿Hacéis mantenimiento y reparación?", a: "La demo muestra revisión, frenos, neumáticos y averías. En una web real, los servicios serían los del negocio." },
+          { q: "¿Hay precios?", a: "No. El precio se confirmaría en el taller después de ver el coche. La demo no publica tarifas." },
+          { q: "¿Esta es la web de un taller real?", a: "No. Taller Rueda Norte es un nombre de ejemplo para enseñar cómo quedaría la web." }
+        ]
+      },
+      visitTitle: { ca: "Un taller de barri, fàcil de trobar.", es: "Un taller de barrio, fácil de encontrar." },
       visitLead: {
         ca: "Adreça i horari d’exemple per a la demo. El negoci és fictici.",
         es: "Dirección y horario de ejemplo para la demo. El negocio es ficticio."
       },
       facts: {
         ca: [
-          { label: "Adreça d’exemple", value: "Carrer del Parlament, 22 · Sant Antoni, Barcelona" },
+          { label: "Adreça d’exemple", value: "Carrer de Pujades, 118 · Poblenou, Barcelona" },
           { label: "Telèfon d’exemple", value: "600 000 000" },
           { label: "Email d’exemple", value: "hola@exemple.demo" }
         ],
         es: [
-          { label: "Dirección de ejemplo", value: "Carrer del Parlament, 22 · Sant Antoni, Barcelona" },
+          { label: "Dirección de ejemplo", value: "Carrer de Pujades, 118 · Poblenou, Barcelona" },
           { label: "Teléfono de ejemplo", value: "600 000 000" },
           { label: "Email de ejemplo", value: "hola@exemple.demo" }
         ]
       },
       hours: [
-        { d: 1, open: [] },
-        { d: 2, open: [["10:00", "14:00"], ["15:30", "19:30"]] },
-        { d: 3, open: [["10:00", "14:00"], ["15:30", "19:30"]] },
-        { d: 4, open: [["10:00", "14:00"], ["15:30", "19:30"]] },
-        { d: 5, open: [["10:00", "14:00"], ["15:30", "19:30"]] },
-        { d: 6, open: [["10:00", "14:00"], ["15:30", "19:00"]] },
+        { d: 1, open: [["08:00", "13:30"], ["15:00", "19:00"]] },
+        { d: 2, open: [["08:00", "13:30"], ["15:00", "19:00"]] },
+        { d: 3, open: [["08:00", "13:30"], ["15:00", "19:00"]] },
+        { d: 4, open: [["08:00", "13:30"], ["15:00", "19:00"]] },
+        { d: 5, open: [["08:00", "13:30"], ["15:00", "19:00"]] },
+        { d: 6, open: [["09:00", "13:00"]] },
         { d: 0, open: [] }
       ]
     },
 
     reno: {
       theme: "reno",
+      exampleLabel: { ca: "reformes", es: "reformas" },
       mark: "F",
       defaultName: { ca: "Reformes Casa Nova", es: "Reformas Casa Nova" },
       tag: { ca: "Reformes · Eixample", es: "Reformas · Eixample" },
@@ -310,6 +551,7 @@ window.DEMO = {
       heroAlt: { ca: "Interior reformat amb llum natural", es: "Interior reformado con luz natural" },
       kicker: { ca: "Reformes i interiorisme · Barcelona", es: "Reformas e interiorismo · Barcelona" },
       title: { ca: "La casa, pensada de nou.", es: "La casa, pensada de nuevo." },
+      tagline: { ca: "Obra ordenada, d’inici a fi.", es: "Obra ordenada, de principio a fin." },
       lead: {
         ca: "Empresa de reformes fictícia. Canvia el nom a dalt i mira com una web pot explicar l’ofici amb fotos, passos i pressupost orientatiu.",
         es: "Empresa de reformas ficticia. Cambia el nombre arriba y mira cómo una web puede explicar el oficio con fotos, pasos y presupuesto orientativo."
@@ -472,6 +714,7 @@ window.DEMO = {
 
     clinic: {
       theme: "clinic",
+      exampleLabel: { ca: "clínica", es: "clínica" },
       mark: "S",
       defaultName: { ca: "Clínica Salut Nord", es: "Clínica Salud Norte" },
       tag: { ca: "Dental i fisioteràpia · Sants", es: "Dental y fisioterapia · Sants" },
@@ -479,6 +722,7 @@ window.DEMO = {
       heroAlt: { ca: "Espai clínic lluminós i ordenat", es: "Espacio clínico luminoso y ordenado" },
       kicker: { ca: "Salut de proximitat · Sants, Barcelona", es: "Salud de proximidad · Sants, Barcelona" },
       title: { ca: "Una visita clara, sense presses.", es: "Una visita clara, sin prisas." },
+      tagline: { ca: "Atenció propera, amb hora clara.", es: "Atención cercana, con hora clara." },
       lead: {
         ca: "Clínica fictícia de dental i fisioteràpia. La web mostra tractaments, cita i horari amb un to tranquil i professional.",
         es: "Clínica ficticia de dental y fisioterapia. La web muestra tratamientos, cita y horario con un tono tranquilo y profesional."
@@ -652,6 +896,7 @@ window.DEMO = {
 
     shop: {
       theme: "shop",
+      exampleLabel: { ca: "botiga", es: "tienda" },
       mark: "B",
       defaultName: { ca: "Boutique Urbana", es: "Boutique Urbana" },
       tag: { ca: "Botiga · El Born", es: "Tienda · El Born" },
@@ -659,6 +904,7 @@ window.DEMO = {
       heroAlt: { ca: "Aparador de botiga de barri", es: "Escaparate de tienda de barrio" },
       kicker: { ca: "Comerç de proximitat · El Born, Barcelona", es: "Comercio de proximidad · El Born, Barcelona" },
       title: { ca: "Peces triades, per emportar-te-les avui.", es: "Piezas elegidas, para llevártelas hoy." },
+      tagline: { ca: "Triat amb calma, a prop teu.", es: "Elegido con calma, cerca de ti." },
       lead: {
         ca: "Botiga fictícia de demostració. La web ensenya l’aparador, les novetats i com reservar una peça per passar a buscar-la.",
         es: "Tienda ficticia de demostración. La web enseña el escaparate, las novedades y cómo reservar una pieza para pasar a recogerla."
@@ -830,4 +1076,43 @@ window.DEMO = {
       ]
     }
   }
+,
+  examples: [
+    {
+      id: "reno",
+      img: "./images/reno-hero.jpg",
+      title: { ca: "Reformes", es: "Reformas" },
+      text: {
+        ca: "Exemple secundari per a empreses de reforma i interiorisme.",
+        es: "Ejemplo secundario para empresas de reforma e interiorismo."
+      }
+    },
+    {
+      id: "workshop",
+      img: "./images/workshop-hero.jpg",
+      title: { ca: "Taller", es: "Taller" },
+      text: {
+        ca: "Exemple secundari per a tallers de reparació i manteniment.",
+        es: "Ejemplo secundario para talleres de reparación y mantenimiento."
+      }
+    },
+    {
+      id: "clinic",
+      img: "./images/clinic-hero.jpg",
+      title: { ca: "Clínica", es: "Clínica" },
+      text: {
+        ca: "Exemple secundari per a clíniques dentals i de fisioteràpia.",
+        es: "Ejemplo secundario para clínicas dentales y de fisioterapia."
+      }
+    },
+    {
+      id: "shop",
+      img: "./images/shop-hero.jpg",
+      title: { ca: "Botiga", es: "Tienda" },
+      text: {
+        ca: "Exemple secundari per a comerços de barri.",
+        es: "Ejemplo secundario para comercios de barrio."
+      }
+    }
+  ]
 };

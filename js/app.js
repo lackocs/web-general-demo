@@ -1,470 +1,485 @@
 (() => {
-  document.documentElement.classList.remove("no-js");
-  document.documentElement.classList.add("js");
-  const EMAIL = "lackocs09@gmail.com";
+  const DEMO = window.DEMO;
   const params = new URLSearchParams(location.search);
+  const allowed = ["general", "reno", "workshop", "clinic", "shop"];
+  const requested = params.get("sector");
   const state = {
     lang: params.get("lang") || localStorage.getItem("demo-lang") || "ca",
-    sector: params.get("sector") || localStorage.getItem("demo-sector") || "salon",
+    sector: allowed.includes(requested) ? requested : "general",
     customName: params.get("name") || localStorage.getItem("demo-name") || "",
     filter: "all",
     answers: {}
   };
-  if (!window.DEMO.ui[state.lang]) state.lang = "ca";
-  if (!window.DEMO.sectors[state.sector]) state.sector = "salon";
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-  const ui = () => window.DEMO.ui[state.lang];
-  const sector = () => window.DEMO.sectors[state.sector];
-  const t = (value) => (value && typeof value === "object" && (value.ca || value.es) ? value[state.lang] : value);
+  function t(key) {
+    return DEMO.ui[state.lang][key] || key;
+  }
+
+  function sector() {
+    return DEMO.sectors[state.sector];
+  }
 
   function businessName() {
-    return state.customName.trim() || t(sector().defaultName);
+    return state.customName.trim() || sector().defaultName[state.lang];
   }
 
-  function mailHref(extra) {
-    const name = businessName();
-    const subject = `${ui().mailSubject} ${name}`;
-    const body = extra || ui().mailBody.replace("Nom del negoci:", `Nom del negoci: ${name}`).replace("Nombre del negocio:", `Nombre del negocio: ${name}`);
-    return `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  function toast(message) {
+    const el = $("#toast");
+    el.textContent = message;
+    el.hidden = false;
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => { el.hidden = true; }, 2200);
   }
 
-  function applyI18n() {
-    const dict = ui();
+  function persist() {
+    localStorage.setItem("demo-lang", state.lang);
+    localStorage.setItem("demo-name", state.customName);
+    const url = new URL(location.href);
+    url.searchParams.set("lang", state.lang);
+    url.searchParams.set("sector", state.sector);
+    if (state.customName.trim()) url.searchParams.set("name", state.customName.trim());
+    else url.searchParams.delete("name");
+    history.replaceState(null, "", url);
+  }
+
+  function applyStaticCopy() {
     document.documentElement.lang = state.lang;
     $$("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (dict[key]) el.textContent = dict[key];
+      el.textContent = t(el.dataset.i18n);
     });
     $$("[data-i18n-placeholder]").forEach((el) => {
-      const key = el.getAttribute("data-i18n-placeholder");
-      if (dict[key]) el.setAttribute("placeholder", dict[key]);
+      el.placeholder = t(el.dataset.i18nPlaceholder);
     });
     $$("[data-i18n-aria]").forEach((el) => {
-      const key = el.getAttribute("data-i18n-aria");
-      if (dict[key]) el.setAttribute("aria-label", dict[key]);
+      el.setAttribute("aria-label", t(el.dataset.i18nAria));
     });
     $$(".lang__btn").forEach((btn) => {
       const on = btn.dataset.lang === state.lang;
       btn.classList.toggle("is-active", on);
       btn.setAttribute("aria-pressed", String(on));
     });
-  }
-
-  function setTheme() {
-    document.documentElement.setAttribute("data-theme", sector().theme);
+    $("#site-nav").setAttribute("aria-label", t("navLabel"));
+    const mail = `mailto:lackocs09@gmail.com?subject=${encodeURIComponent(`${t("mailSubject")} ${businessName()}`)}&body=${encodeURIComponent(t("mailBody").replace("Nom del negoci:", `Nom del negoci: ${businessName()}`).replace("Nombre del negocio:", `Nombre del negocio: ${businessName()}`))}`;
+    $("#offer-mail").href = mail;
+    $("#float-mail").href = mail;
+    $("#sheet-mail").href = mail;
+    $("#offer-mail").textContent = t("offerMail");
+    $("#sheet-title").textContent = t("sheetTitle");
+    $("#sheet-lead").textContent = t("sheetLead");
+    $("#sheet-copy").textContent = t("copySummary");
+    $("#sheet-mail").textContent = t("requestWeb");
     const colors = {
-      salon: "#161114",
-      reno: "#101214",
-      clinic: "#f4f7f6",
-      shop: "#f6f1ea"
+      general: "#f4efe6",
+      reno: "#f3efe6",
+      workshop: "#f2f0eb",
+      clinic: "#f3f6f5",
+      shop: "#f7f2ec"
     };
-    $('meta[name="theme-color"]').setAttribute("content", colors[state.sector]);
+    $('meta[name="theme-color"]').setAttribute("content", colors[state.sector] || "#f4efe6");
   }
 
-  function renderHero() {
-    const s = sector();
+  function renderChrome() {
+    const data = sector();
     const name = businessName();
-    $("#brand-mark").textContent = (name.trim()[0] || s.mark).toUpperCase();
+    document.documentElement.dataset.theme = data.theme;
+    document.title = `${name} · ${t("demoTitle")}`;
     $("#brand-name").textContent = name;
-    $("#brand-tag").textContent = t(s.tag);
+    $("#brand-tag").textContent = data.tag[state.lang];
+    $("#brand-mark").textContent = name.trim().charAt(0).toUpperCase() || data.mark || "N";
     $("#footer-name").textContent = name;
-    $("#hero-image").src = s.heroImage;
-    $("#hero-image").alt = t(s.heroAlt);
-    $("#hero-kicker").textContent = t(s.kicker);
-    $("#hero-title").textContent = t(s.title);
-    $("#hero-lead").textContent = t(s.lead);
-    $("#hero-cta").textContent = t(s.cta);
-    $("#header-cta").textContent = t(s.cta);
-    $("#hero-cta").href = "#eina";
-    $("#header-cta").href = "#eina";
-    const secondary = $(".hero__actions .btn--ghost");
-    secondary.textContent = t(s.secondary);
-    $("#hero-meta").innerHTML = t(s.meta)
-      .map((item) => `<div><small>${item.label}</small><strong>${item.value}</strong></div>`)
-      .join("");
-    document.title = `${name} · demo`;
-  }
+    $("#hero-kicker").textContent = data.kicker[state.lang];
+    $("#hero-title").textContent = data.title[state.lang];
+    const tagline = $("#hero-tagline");
+    if (tagline) {
+      tagline.textContent = data.tagline ? data.tagline[state.lang] : "";
+      tagline.hidden = !tagline.textContent;
+    }
+    $("#hero-lead").textContent = data.lead[state.lang].replaceAll("{name}", name);
+    $("#hero-cta").textContent = data.cta[state.lang];
+    $("#hero-secondary").textContent = data.secondary[state.lang];
+    $("#header-cta").textContent = data.cta[state.lang];
+    const hero = $("#hero-image");
+    hero.src = data.heroImage;
+    hero.alt = data.heroAlt[state.lang];
+    $("#hero-meta").innerHTML = data.meta[state.lang].map((item) => (
+      `<div><small>${item.label}</small><strong>${item.value.replaceAll("{name}", name)}</strong></div>`
+    )).join("");
+    $("#strip").innerHTML = data.strip[state.lang].map((item) => `<span>${item}</span>`).join("");
 
-  function renderStrip() {
-    $("#strip").innerHTML = t(sector().strip).map((item) => `<span>${item}</span>`).join("");
+    const banner = $("#example-banner");
+    const isExample = state.sector !== "general";
+    banner.hidden = !isExample;
+    if (isExample) {
+      $("#example-banner-text").textContent = t("exampleBanner").replaceAll("{sector}", data.exampleLabel[state.lang]);
+    }
   }
 
   function renderServices() {
-    const s = sector();
-    $("#services-kicker").textContent = t(s.servicesKicker);
-    $("#services-title").textContent = t(s.servicesTitle);
-    $("#services-lead").textContent = t(s.servicesLead);
-    const filters = t(s.filters);
+    const data = sector();
+    $("#services-kicker").textContent = data.servicesKicker[state.lang];
+    $("#services-title").textContent = data.servicesTitle[state.lang];
+    $("#services-lead").textContent = data.servicesLead[state.lang];
+    const filters = data.filters && data.filters[state.lang];
     const filterBox = $("#service-filters");
-    if (filters) {
+    if (filters && filters.length > 1) {
       filterBox.hidden = false;
-      filterBox.innerHTML = filters
-        .map((f) => `<button type="button" class="filter-btn${state.filter === f.id ? " is-active" : ""}" data-filter="${f.id}">${f.label}</button>`)
-        .join("");
+      filterBox.innerHTML = filters.map((item) => (
+        `<button type="button" class="filter-btn${state.filter === item.id ? " is-active" : ""}" data-filter="${item.id}">${item.label}</button>`
+      )).join("");
     } else {
       filterBox.hidden = true;
       filterBox.innerHTML = "";
       state.filter = "all";
     }
-    const items = t(s.services).filter((item) => state.filter === "all" || item.cat === state.filter);
-    $("#service-grid").innerHTML = items
-      .map(
-        (item) => `
-        <article class="card">
-          <img src="${item.img}" alt="${item.title}" loading="lazy" width="1200" height="800">
-          <div class="card__body">
-            <h3>${item.title}</h3>
-            <p>${item.text}</p>
-          </div>
-        </article>`
-      )
-      .join("");
+    const items = data.services[state.lang].filter((item) => !filters || state.filter === "all" || item.cat === state.filter);
+    $("#service-grid").innerHTML = items.map((item) => `
+      <article class="card">
+        <img src="${item.img}" alt="${item.title}" width="1200" height="800">
+        <div class="card__body">
+          <h3>${item.title}</h3>
+          <p>${item.text}</p>
+        </div>
+      </article>
+    `).join("");
   }
 
   function defaultAnswers() {
-    const fields = t(sector().fields);
-    const next = {};
+    const fields = sector().fields[state.lang];
+    const answers = {};
     fields.forEach((field) => {
-      next[field.id] = field.type === "choice" ? field.options[0] : "";
+      answers[field.id] = field.type === "text" ? "" : field.options[0];
+    });
+    return answers;
+  }
+
+  function remapAnswers(prevLang) {
+    const oldFields = sector().fields[prevLang] || [];
+    const newFields = sector().fields[state.lang];
+    const next = defaultAnswers();
+    newFields.forEach((field) => {
+      const old = oldFields.find((item) => item.id === field.id);
+      if (!old) return;
+      if (field.type === "text") {
+        next[field.id] = state.answers[field.id] || "";
+        return;
+      }
+      const idx = old.options.indexOf(state.answers[field.id]);
+      if (idx >= 0 && field.options[idx]) next[field.id] = field.options[idx];
     });
     state.answers = next;
   }
 
   function renderTool() {
-    const s = sector();
-    $("#tool-kicker").textContent = t(s.toolKicker);
-    $("#tool-title").textContent = t(s.toolTitle);
-    $("#tool-lead").textContent = t(s.toolLead);
-    $("#summary-title").textContent = t(s.summaryTitle);
-    $("#summary-note").textContent = t(s.summaryNote);
-    $("#summary-action").textContent = t(s.summaryAction);
-    const fields = t(s.fields);
-    $("#tool-panel").innerHTML = fields
-      .map((field) => {
-        if (field.type === "choice") {
-          return `<div class="field"><span>${field.label}</span><div class="choices">${field.options
-            .map(
-              (opt) =>
-                `<button type="button" class="choice${state.answers[field.id] === opt ? " is-active" : ""}" data-field="${field.id}" data-value="${opt}">${opt}</button>`
-            )
-            .join("")}</div></div>`;
-        }
-        return `<label class="field"><span>${field.label}</span><input type="text" data-field="${field.id}" maxlength="80" placeholder="${field.placeholder || ""}" value="${state.answers[field.id] || ""}"></label>`;
-      })
-      .join("");
+    const data = sector();
+    $("#tool-kicker").textContent = data.toolKicker[state.lang];
+    $("#tool-title").textContent = data.toolTitle[state.lang];
+    $("#tool-lead").textContent = data.toolLead[state.lang];
+    $("#summary-title").textContent = data.summaryTitle[state.lang];
+    $("#summary-note").textContent = data.summaryNote[state.lang];
+    $("#summary-action").textContent = data.summaryAction[state.lang];
+    $("#tool-panel").innerHTML = data.fields[state.lang].map((field) => {
+      if (field.type === "text") {
+        return `<label class="field"><span>${field.label}</span><input type="text" data-field="${field.id}" maxlength="60" placeholder="${field.placeholder}" value="${state.answers[field.id] || ""}"></label>`;
+      }
+      return `<div class="field"><span>${field.label}</span><div class="choices">${field.options.map((opt) => (
+        `<button type="button" class="choice${state.answers[field.id] === opt ? " is-active" : ""}" data-field="${field.id}" data-value="${opt}">${opt}</button>`
+      )).join("")}</div></div>`;
+    }).join("");
     renderSummary();
+    renderCompare();
+  }
+
+  function labelFor(fieldId, value) {
+    const field = sector().fields[state.lang].find((item) => item.id === fieldId);
+    if (!field) return value;
+    if (field.type === "text") return value || field.placeholder;
+    return value;
   }
 
   function renderSummary() {
-    const fields = t(sector().fields);
-    $("#summary-list").innerHTML = fields
-      .map((field) => {
-        const value = state.answers[field.id] || "—";
-        return `<div><dt>${field.label}</dt><dd>${value}</dd></div>`;
-      })
-      .join("");
-  }
-
-  function summaryText() {
-    const fields = t(sector().fields);
-    const lines = [
-      businessName(),
-      t(sector().tag),
-      "",
-      ...fields.map((field) => `${field.label}: ${state.answers[field.id] || "—"}`)
-    ];
-    return lines.join("\n");
+    const fields = sector().fields[state.lang];
+    $("#summary-list").innerHTML = fields.map((field) => (
+      `<div><dt>${field.label}</dt><dd>${labelFor(field.id, state.answers[field.id])}</dd></div>`
+    )).join("") + `<div><dt>${t("summaryName")}</dt><dd>${businessName()}</dd></div>`;
   }
 
   function renderCompare() {
-    const s = sector();
-    $("#compare-kicker").textContent = t(s.compareKicker);
-    $("#compare-title").textContent = t(s.compareTitle);
-    $("#compare-lead").textContent = t(s.compareLead);
-    $("#ba-before").src = s.compareBefore;
-    $("#ba-after").src = s.compareAfter;
-    $("#ba-before").onload = () => setCompare(Number($("#ba-range").value));
-    $("#ba-after").onload = () => setCompare(Number($("#ba-range").value));
-    $("#ba-before").alt = t(s.compareBeforeLabel);
-    $("#ba-after").alt = t(s.compareAfterLabel);
-    $("#ba-label-before").textContent = t(s.compareBeforeLabel);
-    $("#ba-label-after").textContent = t(s.compareAfterLabel);
-    setCompare(Number($("#ba-range").value));
-  }
-
-  function setCompare(value) {
-    const pct = Math.max(0, Math.min(100, value));
-    $("#ba-range").value = String(pct);
-    $("#ba-before-wrap").style.width = `${pct}%`;
-    $("#ba-handle").style.left = `${pct}%`;
-    const box = $("#ba").getBoundingClientRect();
-    $("#ba").style.setProperty("--ba-width", `${box.width}px`);
+    const data = sector();
+    $("#compare-kicker").textContent = data.compareKicker[state.lang];
+    $("#compare-title").textContent = data.compareTitle[state.lang];
+    $("#compare-lead").textContent = data.compareLead[state.lang];
+    $("#ba-before").src = data.compareBefore;
+    $("#ba-after").src = data.compareAfter;
+    $("#ba-before").alt = data.compareBeforeLabel[state.lang];
+    $("#ba-after").alt = data.compareAfterLabel[state.lang];
+    $("#ba-label-before").textContent = data.compareBeforeLabel[state.lang];
+    $("#ba-label-after").textContent = data.compareAfterLabel[state.lang];
   }
 
   function renderGallery() {
-    const s = sector();
-    $("#gallery-kicker").textContent = t(s.galleryKicker);
-    $("#gallery-title").textContent = t(s.galleryTitle);
-    $("#gallery").innerHTML = t(s.gallery)
-      .map(
-        (item) => `
-        <button type="button" data-full="${item.img}" data-caption="${item.caption}">
-          <img src="${item.img}" alt="${item.caption}" loading="lazy" width="1200" height="800">
-          <span>${item.caption}</span>
-        </button>`
-      )
-      .join("");
+    const data = sector();
+    $("#gallery-kicker").textContent = data.galleryKicker[state.lang];
+    $("#gallery-title").textContent = data.galleryTitle[state.lang];
+    $("#gallery").innerHTML = data.gallery[state.lang].map((item, index) => `
+      <button type="button" data-index="${index}">
+        <img src="${item.img}" alt="${item.caption}" width="1200" height="800">
+        <span>${item.caption}</span>
+      </button>
+    `).join("");
   }
 
   function renderSteps() {
-    const s = sector();
-    $("#steps-kicker").textContent = t(s.stepsKicker);
-    $("#steps-title").textContent = t(s.stepsTitle);
-    $("#steps").innerHTML = t(s.steps)
-      .map(
-        (step, i) => `
-        <li>
-          <strong>0${i + 1}</strong>
-          <h3>${step.title}</h3>
-          <p>${step.text}</p>
-        </li>`
-      )
-      .join("");
+    const data = sector();
+    $("#steps-kicker").textContent = data.stepsKicker[state.lang];
+    $("#steps-title").textContent = data.stepsTitle[state.lang];
+    $("#steps").innerHTML = data.steps[state.lang].map((item, index) => `
+      <li>
+        <strong>0${index + 1}</strong>
+        <h3>${item.title}</h3>
+        <p>${item.text}</p>
+      </li>
+    `).join("");
   }
 
   function renderFaq() {
-    $("#faq-title").textContent = t(sector().faqTitle);
-    $("#faq").innerHTML = t(sector().faq)
-      .map((item) => `<details><summary>${item.q}</summary><p>${item.a}</p></details>`)
-      .join("");
+    const data = sector();
+    $("#faq-title").textContent = data.faqTitle[state.lang];
+    $("#faq").innerHTML = data.faq[state.lang].map((item) => `
+      <details>
+        <summary>${item.q}</summary>
+        <p>${item.a}</p>
+      </details>
+    `).join("");
   }
 
-  function minutes(hhmm) {
-    const [h, m] = hhmm.split(":").map(Number);
+  function barcelonaNow() {
+    const parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Europe/Madrid",
+      weekday: "short",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23"
+    }).formatToParts(new Date());
+    const map = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+    const days = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 0 };
+    return {
+      day: days[map.weekday],
+      minutes: Number(map.hour) * 60 + Number(map.minute)
+    };
+  }
+
+  function toMinutes(value) {
+    const [h, m] = value.split(":").map(Number);
     return h * 60 + m;
   }
 
-  function isOpenNow(hours) {
-    const now = new Date();
-    const today = hours.find((row) => row.d === now.getDay());
-    if (!today || !today.open.length) return false;
-    const current = now.getHours() * 60 + now.getMinutes();
-    return today.open.some(([start, end]) => {
-      const a = minutes(start);
-      const b = end === "00:00" ? 24 * 60 : minutes(end);
-      return current >= a && current < b;
-    });
+  function hoursFor(day) {
+    const row = sector().hours.find((item) => item.d === day);
+    return row ? row.open : [];
   }
 
-  function formatOpen(ranges) {
-    if (!ranges.length) return ui().closed;
-    return ranges.map(([a, b]) => `${a}–${b}`).join(" · ");
+  function isOpen() {
+    const now = barcelonaNow();
+    return hoursFor(now.day).some(([start, end]) => now.minutes >= toMinutes(start) && now.minutes < toMinutes(end));
   }
 
   function renderVisit() {
-    const s = sector();
-    $("#visit-title").textContent = t(s.visitTitle);
-    $("#visit-lead").textContent = t(s.visitLead);
-    $("#visit-facts").innerHTML = t(s.facts)
-      .map((item) => `<li><small>${item.label}</small><strong>${item.value}</strong></li>`)
-      .join("");
-    const open = isOpenNow(s.hours);
-    $("#hours-status").textContent = open ? ui().openNow : ui().closedNow;
-    const order = [1, 2, 3, 4, 5, 6, 0];
-    $("#hours-table").innerHTML = order
-      .map((d) => {
-        const row = s.hours.find((item) => item.d === d);
-        return `<tr><td>${ui().days[d]}</td><td>${formatOpen(row.open)}</td></tr>`;
-      })
-      .join("");
+    const data = sector();
+    $("#visit-title").textContent = data.visitTitle[state.lang];
+    $("#visit-lead").textContent = data.visitLead[state.lang];
+    $("#visit-facts").innerHTML = data.facts[state.lang].map((item) => (
+      `<li><small>${item.label}</small>${item.value}</li>`
+    )).join("");
+    $("#hours-status").textContent = isOpen() ? t("openNow") : t("closedNow");
+    const days = t("days");
+    $("#hours-table").innerHTML = [1, 2, 3, 4, 5, 6, 0].map((day) => {
+      const shifts = hoursFor(day);
+      const label = shifts.length ? shifts.map(([a, b]) => `${a}–${b}`).join(" · ") : t("closed");
+      return `<tr><td>${days[day]}</td><td>${label}</td></tr>`;
+    }).join("");
   }
 
-  function renderOffer() {
-    const href = mailHref();
-    $("#offer-mail").href = href;
-    $("#float-mail").href = href;
-    $("#sheet-mail").href = href;
-    $("#offer-mail").textContent = state.lang === "ca" ? `Escriure a ${EMAIL}` : `Escribir a ${EMAIL}`;
+  function renderExamples() {
+    $("#example-grid").innerHTML = DEMO.examples.map((item) => `
+      <article class="example-card">
+        <img src="${item.img}" alt="${item.title[state.lang]}" width="1200" height="800">
+        <div class="example-card__body">
+          <h3>${item.title[state.lang]}</h3>
+          <p>${item.text[state.lang]}</p>
+          <button type="button" data-sector="${item.id}">${t("seeExample")}</button>
+        </div>
+      </article>
+    `).join("");
   }
 
-  function renderAll(resetAnswers) {
-    setTheme();
-    applyI18n();
-    if (resetAnswers) {
-      state.filter = "all";
-      defaultAnswers();
-    }
-    renderHero();
-    renderStrip();
+  function renderAll() {
+    applyStaticCopy();
+    renderChrome();
     renderServices();
     renderTool();
-    renderCompare();
     renderGallery();
     renderSteps();
     renderFaq();
     renderVisit();
-    renderOffer();
-    $$(".sector-btn").forEach((btn) => {
-      const on = btn.dataset.sector === state.sector;
-      btn.classList.toggle("is-active", on);
-      btn.setAttribute("aria-selected", String(on));
-    });
-    observeReveals();
+    renderExamples();
+    persist();
+    measureHeader();
+    revealVisible();
   }
 
-  function toast(message) {
-    const el = $("#toast");
-    el.hidden = false;
-    el.textContent = message;
-    clearTimeout(toast.timer);
-    toast.timer = setTimeout(() => {
-      el.hidden = true;
-    }, 1800);
+  function measureHeader() {
+    const header = $("#site-header");
+    document.documentElement.style.setProperty("--header-h", `${header.offsetHeight}px`);
   }
 
-  async function copyText(text) {
-    try {
-      await navigator.clipboard.writeText(text);
-      toast(ui().copied);
-    } catch {
-      toast(text);
-    }
-  }
-
-  function observeReveals() {
-    const items = $$(".reveal");
-    if (!("IntersectionObserver" in window)) {
-      items.forEach((el) => el.classList.add("is-in"));
-      return;
-    }
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
-            io.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    items.forEach((el) => io.observe(el));
-    setTimeout(() => items.forEach((el) => el.classList.add("is-in")), 1200);
-  }
-
-  function switchSector(next) {
-    if (!window.DEMO.sectors[next] || next === state.sector) return;
+  function setSector(id) {
+    if (!allowed.includes(id) || id === state.sector) return;
     document.body.classList.add("is-switching");
-    state.sector = next;
-    localStorage.setItem("demo-sector", next);
-    const url = new URL(location.href);
-    url.searchParams.set("sector", next);
-    history.replaceState({}, "", url);
-    renderAll(true);
-    setTimeout(() => document.body.classList.remove("is-switching"), 450);
+    state.sector = id;
+    state.filter = "all";
+    state.answers = defaultAnswers();
+    renderAll();
     window.scrollTo({ top: 0, behavior: "smooth" });
+    setTimeout(() => document.body.classList.remove("is-switching"), 450);
+  }
+
+  function setLang(lang) {
+    if (lang === state.lang) return;
+    const prev = state.lang;
+    state.lang = lang;
+    remapAnswers(prev);
+    renderAll();
+  }
+
+  function summaryText() {
+    const fields = sector().fields[state.lang];
+    const lines = [
+      `${t("summaryName")}: ${businessName()}`,
+      ...fields.map((field) => `${field.label}: ${labelFor(field.id, state.answers[field.id])}`),
+      t("demoDisclaimer")
+    ];
+    return lines.join("\n");
+  }
+
+  function setCompare(value) {
+    const pct = Math.max(0, Math.min(100, Number(value)));
+    $("#ba-range").value = String(pct);
+    $("#ba-before-wrap").style.width = `${pct}%`;
+    $("#ba-handle").style.left = `${pct}%`;
+    const box = $("#ba").getBoundingClientRect();
+    $("#ba-before").style.setProperty("--ba-width", `${box.width}px`);
   }
 
   function bind() {
-    $$(".lang__btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.lang = btn.dataset.lang;
-        localStorage.setItem("demo-lang", state.lang);
-        const url = new URL(location.href);
-        url.searchParams.set("lang", state.lang);
-        history.replaceState({}, "", url);
-        renderAll(true);
-      });
-    });
-
-    $$(".sector-btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchSector(btn.dataset.sector));
-    });
-
-    $("#business-name").value = state.customName;
+    $$(".lang__btn").forEach((btn) => btn.addEventListener("click", () => setLang(btn.dataset.lang)));
     $("#business-name").addEventListener("input", (event) => {
       state.customName = event.target.value;
-      localStorage.setItem("demo-name", state.customName);
-      const url = new URL(location.href);
-      if (state.customName.trim()) url.searchParams.set("name", state.customName.trim());
-      else url.searchParams.delete("name");
-      history.replaceState({}, "", url);
-      renderHero();
-      renderOffer();
+      renderChrome();
+      renderSummary();
+      applyStaticCopy();
+      persist();
     });
-
+    $("#example-reset").addEventListener("click", () => setSector("general"));
+    $("#example-grid").addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-sector]");
+      if (btn) setSector(btn.dataset.sector);
+    });
     $("#service-filters").addEventListener("click", (event) => {
       const btn = event.target.closest("[data-filter]");
       if (!btn) return;
       state.filter = btn.dataset.filter;
       renderServices();
     });
-
     $("#tool-panel").addEventListener("click", (event) => {
       const btn = event.target.closest(".choice");
       if (!btn) return;
       state.answers[btn.dataset.field] = btn.dataset.value;
       renderTool();
     });
-
     $("#tool-panel").addEventListener("input", (event) => {
-      const input = event.target.closest("input[data-field]");
-      if (!input) return;
+      const input = event.target.closest("[data-field]");
+      if (!input || input.tagName !== "INPUT") return;
       state.answers[input.dataset.field] = input.value;
       renderSummary();
     });
-
     $("#summary-action").addEventListener("click", () => {
-      $("#sheet-title").textContent = ui().sheetTitle;
-      $("#sheet-lead").textContent = ui().sheetLead;
       $("#sheet-body").textContent = summaryText();
-      $("#sheet-mail").href = mailHref(`${ui().mailBody}\n\n${summaryText()}`);
       $("#request-sheet").showModal();
     });
-
-    $("#sheet-copy").addEventListener("click", () => copyText(summaryText()));
-    $("#offer-copy").addEventListener("click", () => copyText(EMAIL));
-
-    $("#ba-range").addEventListener("input", (event) => setCompare(Number(event.target.value)));
-    window.addEventListener("resize", () => setCompare(Number($("#ba-range").value)));
-
+    $("#sheet-copy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(summaryText());
+        toast(t("copied"));
+      } catch {
+        toast(t("copyFail"));
+      }
+    });
+    $("#offer-copy").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText("lackocs09@gmail.com");
+        toast(t("copiedEmail"));
+      } catch {
+        toast(t("copyFail"));
+      }
+    });
+    $("#nav-toggle").addEventListener("click", () => {
+      const nav = $("#site-nav");
+      const open = !nav.classList.contains("is-open");
+      nav.classList.toggle("is-open", open);
+      $("#nav-toggle").setAttribute("aria-expanded", String(open));
+    });
+    $("#site-nav").addEventListener("click", () => {
+      $("#site-nav").classList.remove("is-open");
+      $("#nav-toggle").setAttribute("aria-expanded", "false");
+    });
     $("#gallery").addEventListener("click", (event) => {
-      const btn = event.target.closest("button[data-full]");
+      const btn = event.target.closest("button");
       if (!btn) return;
-      $("#lightbox-image").src = btn.dataset.full;
-      $("#lightbox-image").alt = btn.dataset.caption;
-      $("#lightbox-caption").textContent = btn.dataset.caption;
+      const item = sector().gallery[state.lang][Number(btn.dataset.index)];
+      $("#lightbox-image").src = item.img;
+      $("#lightbox-image").alt = item.caption;
+      $("#lightbox-caption").textContent = item.caption;
       $("#lightbox").showModal();
     });
     $("#lightbox-close").addEventListener("click", () => $("#lightbox").close());
     $("#lightbox").addEventListener("click", (event) => {
       if (event.target === $("#lightbox")) $("#lightbox").close();
     });
-
-    const toggle = $("#nav-toggle");
-    const nav = $("#site-nav");
-    toggle.addEventListener("click", () => {
-      const open = !nav.classList.contains("is-open");
-      nav.classList.toggle("is-open", open);
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? ui().menuClose : ui().menuOpen);
-    });
-    nav.addEventListener("click", () => {
-      nav.classList.remove("is-open");
-      toggle.setAttribute("aria-expanded", "false");
+    $("#ba-range").addEventListener("input", (event) => setCompare(event.target.value));
+    window.addEventListener("resize", () => {
+      setCompare($("#ba-range").value);
+      measureHeader();
     });
 
-    const chrome = $("#demo-chrome");
-    const setChrome = () => {
-      document.documentElement.style.setProperty("--chrome-h", `${chrome.offsetHeight}px`);
-    };
-    setChrome();
-    window.addEventListener("resize", setChrome);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("is-in");
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -8% 0px" });
+    $$(".reveal").forEach((el) => io.observe(el));
+    revealVisible();
+    window.addEventListener("scroll", revealVisible, { passive: true });
   }
 
+  function revealVisible() {
+    $$(".reveal").forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.94 && rect.bottom > 48) {
+        el.classList.add("is-in");
+      }
+    });
+  }
+
+  document.documentElement.classList.remove("no-js");
+  document.documentElement.classList.add("js");
+  if (state.lang !== "ca" && state.lang !== "es") state.lang = "ca";
+  if (!DEMO.sectors[state.sector]) state.sector = "general";
+  state.answers = defaultAnswers();
+  $("#business-name").value = state.customName;
   bind();
-  renderAll(true);
+  renderAll();
+  setCompare(52);
 })();
